@@ -1,9 +1,18 @@
 import React from 'react';
+import Slide from './Slide';
+import FlyFrom from './FlyFrom';
+import TendingSection from './TendingSection';
+
+
 
 const Home = () => {
     return (
-        <div>
-            <h1 className='text-white'>Home here</h1>
+        <div  className='bg-slate-100'>
+           <Slide></Slide>
+           <FlyFrom></FlyFrom>
+           <TendingSection></TendingSection>
+
+           
         </div>
     );
 };
