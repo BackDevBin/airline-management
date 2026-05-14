@@ -67,6 +67,7 @@ const UpdateTicket = () => {
 
                     <div className='flex mx-auto space-x-3 md:w-72'>
                         <input className="btn btn-outline btn-secondary w-full normal-case" type="submit" value="Update" />
+                        
                     </div>
                     <div className='text-sm '>
                         <span>Check the Ticket list? </span>

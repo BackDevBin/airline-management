@@ -20,9 +20,9 @@ const TendingSection = () => {
 
             <div className='grid grid-cols-4 gap-4'>
 
-            {/* {tendingData.map((item)=>(
+            {tendingData.map((item)=>(
                <Card key={item._id} item={item}></Card>
-            ))} */}
+            ))}
 
             </div>
             
