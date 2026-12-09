@@ -1,5 +1,6 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useState } from "react";
 import { CgAirplane } from "react-icons/cg";
+import { FaChevronRight, FaExchangeAlt } from "react-icons/fa";
 import FlightShedule from "../FlightShedule";
 
 const FlyFrom = () => {
@@ -7,9 +8,15 @@ const FlyFrom = () => {
   const [searchData, setSearchData] = useState([]);
   const [hideTitle, setHideTitle] = useState(false);
 
-  const handleTabClick = (tabNumber) => {
-    setActiveTab(tabNumber);
-  };
+  const [selectedOption, setSelectedOption] = useState("economy");
+  const [selectedPassenger, setSelectedPassenger] = useState("1 Adult");
+  const [selectedDate, setSelectedDate] = useState("");
+
+  const [flightType, setFlightType] = useState("Return");
+  const [flightStatusType, setFlightStatusType] = useState("Depart");
+
+  const [bookingType, setBookingType] = useState("reference");
+  const [statusSearchType, setStatusSearchType] = useState("route");
 
   const tabName = [
     "BOOK TRIP",
@@ -19,25 +26,16 @@ const FlyFrom = () => {
     "FLIGHT SCHEDULE",
   ];
 
-  const [selectedOption, setSelectedOption] = useState("");
-
-  const handleOptionChange = (event) => {
-    setSelectedOption(event.target.value);
+  const handleTabClick = (tab) => {
+    setActiveTab(tab);
   };
 
-  const [selectedDate, setSelectedDate] = useState("");
-
-  const handleDateChange = (e) => {
-    setSelectedDate(e.target.value);
-  };
-
+  // Search Flights
   const SearchBtn = (event) => {
     event.preventDefault();
-    const form = event.target;
-    const location = form.loc.value;
-    const destination = form.des.value;
 
-    console.log(destination);
+    const form = event.target;
+    const destination = form.des.value;
 
     fetch("http://localhost:5000/search")
       .then((response) => response.json())
@@ -47,317 +45,498 @@ const FlyFrom = () => {
             flight?.to_location &&
             flight.to_location
               .toLowerCase()
-              .includes(destination?.toLowerCase() || "")
+              .includes(destination.toLowerCase()),
         );
 
         setHideTitle(true);
         setSearchData(searchF);
-        // console.log(searchF);
-        console.log(destination);
-      });
+      })
+      .catch((error) => console.log(error));
   };
 
+  const inputStyle =
+    "w-full min-w-0 border border-slate-200 bg-white px-4 py-3.5 text-sm text-slate-800 outline-none transition duration-300 focus:border-blue-500 focus:ring-1 focus:ring-blue-200";
+
+  const primaryButton =
+    "bg-blue-950 text-white px-8 py-3.5 text-sm font-semibold uppercase tracking-wider hover:bg-blue-800 transition duration-300";
+
+  const mobileTabs = tabName.filter((tab) => tab !== activeTab);
+
   return (
-    <div className="md:px-36">
-      <div>
-        <div className="text-white bg-white flex justify-between">
-          {tabName.map((tabNumber) => (
+    <div className="relative z-20 -mt-20 md:-mt-28 md:px-10 lg:px-36 px-2 pb-10">
+      {/* MAIN BOOKING CARD */}
+      <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-100">
+        {/* DESKTOP NAVIGATION */}
+        <div className="hidden md:flex items-center bg-black text-white">
+          {tabName.map((tab) => (
             <button
-              key={tabNumber}
-              onClick={() => handleTabClick(tabNumber)}
-              style={{
-                backgroundColor:
-                  tabNumber === activeTab ? "rgb(30 58 138)" : "black",
-              }}
-              className="w-full text-sm py-3"
+              key={tab}
+              onClick={() => handleTabClick(tab)}
+              className={`flex-1 py-5 px-3 text-xs lg:text-sm font-bold tracking-wider transition-all duration-300 ${
+                activeTab === tab
+                  ? "bg-white text-blue-950"
+                  : "hover:bg-blue-950"
+              }`}
             >
-              {tabNumber}
+              {tab}
             </button>
           ))}
         </div>
-        <div className="bg-white pt-3 pb-12 shadow-xl">
-          <form onSubmit={SearchBtn}>
-            <div
-              className="h-full px-5"
-              key={tabName[0]}
-              style={{ display: tabName[0] === activeTab ? "block" : "none" }}
-            >
-              <div className="flex justify-between items-center border-b-2">
-                <h3 className="text-blue-900 py-4  text-lg font-semibold">
+
+        {/* TAB CONTENT */}
+        <div className="p-4 sm:p-6 md:p-8">
+          {/* BOOK TRIP */}
+          {activeTab === "BOOK TRIP" && (
+            <div className="animate-fadeIn">
+              <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4 mb-6">
+                <h3 className="text-blue-950 text-lg md:text-xl font-semibold">
                   Hi, where would you like to go?
                 </h3>
 
-                <div className="flex items-center">
+                <label className="flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
                   <input
                     type="checkbox"
-                    id="myCheckbox"
-                    className="w-3.5 h-3.5 bg-white"
-                    checked
+                    defaultChecked
+                    className="w-4 h-4 accent-blue-700"
                   />
-                  <p className="px-2">Express Booking - quicker, easier</p>
-                </div>
+                  Express Booking - quicker, easier
+                </label>
               </div>
 
-              <div className="flex justify-between pt-5 text-sm">
-                <div>
-                  <input type="radio" name="flights" id="flights" checked />
-                  <p className="inline pl-1 pr-6">Book flights</p>
+              <div className="border-t border-slate-200 pt-6">
+                {/* BOOKING OPTIONS */}
+                <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-5 mb-6">
+                  <div className="inline-flex flex-wrap items-center gap-4 bg-slate-50 border border-slate-200 rounded-full p-1.5 w-fit">
+                    <button className="bg-blue-600 text-white rounded-full px-5 py-2 text-xs font-bold tracking-wider">
+                      BOOK FLIGHTS
+                    </button>
 
-                  <input type="radio" name="flights" id="flights" />
-                  <p className="inline px-1">Redeem flights</p>
+                    <button className="text-slate-600 px-3 py-2 text-xs font-medium tracking-wider hover:text-blue-600 transition">
+                      REDEEM FLIGHTS
+                    </button>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-4 text-sm text-slate-700">
+                    {["Return", "One-way"].map((type) => (
+                      <label
+                        key={type}
+                        className="flex items-center gap-2 cursor-pointer"
+                      >
+                        <input
+                          type="radio"
+                          name="flightType"
+                          value={type}
+                          checked={flightType === type}
+                          onChange={(e) => setFlightType(e.target.value)}
+                          className="w-5 h-5 accent-blue-600"
+                        />
+                        {type}
+                      </label>
+                    ))}
+
+                    <button className="text-blue-600 hover:text-blue-800 transition">
+                      Multi-city <span className="text-lg">›</span>
+                    </button>
+                  </div>
                 </div>
 
-                <div className="flex text-blue-500 ">
-                  <p className="hover:underline px-1 ">Apply promo code</p>
-                  <p>|</p>
-                  <p className="hover:underline px-1">Multi-city / Stopovers</p>
-                </div>
+                <form onSubmit={SearchBtn}>
+                  {/* FLIGHT INPUTS */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {/* LOCATION */}
+                    <div className="relative flex items-center">
+                      <div className="w-1/2 border border-slate-200 rounded-l-md p-3 min-h-[64px]">
+                        <input
+                          type="text"
+                          name="loc"
+                          placeholder="Departure city"
+                          required
+                          className="w-full bg-transparent text-sm outline-none placeholder:text-slate-500 text-slate-800"
+                        />
+                      </div>
+
+                      <div className="absolute left-1/2 -translate-x-1/2 z-10 bg-slate-100 text-blue-950 rounded-full p-2 shadow-sm">
+                        <FaExchangeAlt />
+                      </div>
+
+                      <div className="w-1/2 border border-slate-200 rounded-r-md p-3 min-h-[64px]">
+                        <input
+                          type="text"
+                          name="des"
+                          placeholder="Arrival city"
+                          required
+                          className="w-full bg-transparent text-sm outline-none placeholder:text-slate-500 text-slate-800"
+                        />
+                      </div>
+                    </div>
+
+                    {/* DEPARTURE AND RETURN DATE */}
+                    <div className="grid grid-cols-2 border border-slate-200 rounded-md overflow-hidden">
+                      <div className="p-3 border-r border-slate-200">
+                        <label className="block text-xs text-slate-400 mb-1">
+                          Departure date
+                        </label>
+
+                        <input
+                          type="date"
+                          className="w-full text-xs sm:text-sm outline-none bg-transparent text-slate-700"
+                        />
+                      </div>
+
+                      <div className="p-3">
+                        <label className="block text-xs text-slate-400 mb-1">
+                          Return date
+                        </label>
+
+                        <input
+                          type="date"
+                          disabled={flightType === "One-way"}
+                          className="w-full text-xs sm:text-sm outline-none bg-transparent text-slate-700 disabled:opacity-40"
+                        />
+                      </div>
+                    </div>
+
+                    {/* PASSENGERS AND CLASS */}
+                    <div className="grid grid-cols-2 gap-2 border border-slate-200 rounded-md p-3">
+                      <div>
+                        <label className="block text-xs text-slate-400 mb-1">
+                          Passengers
+                        </label>
+
+                        <select
+                          value={selectedPassenger}
+                          onChange={(e) => setSelectedPassenger(e.target.value)}
+                          className="w-full text-sm outline-none bg-transparent text-slate-800"
+                        >
+                          <option>1 Adult</option>
+                          <option>2 Adult</option>
+                          <option>3 Adult</option>
+                          <option>2 Adult and 2 child</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className="block text-xs text-slate-400 mb-1">
+                          Class
+                        </label>
+
+                        <select
+                          value={selectedOption}
+                          onChange={(e) => setSelectedOption(e.target.value)}
+                          className="w-full text-sm outline-none bg-transparent text-slate-800"
+                        >
+                          <option value="economy">Economy</option>
+                          <option value="premium">Premium Economy</option>
+                          <option value="business">Business</option>
+                          <option value="first">First/Suites</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* EXPRESS BOOKING */}
+                  <div className="mt-5">
+                    <label className="flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        className="w-5 h-5 accent-blue-600"
+                      />
+                      Try our new booking experience
+                      <span className="bg-orange-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                        BETA
+                      </span>
+                    </label>
+                  </div>
+
+                  {/* SEARCH BUTTON */}
+                  <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-5 mt-8">
+                    <div className="text-sm">
+                      <p className="text-blue-600 font-medium cursor-pointer hover:text-orange-500 transition">
+                        ✨ Get best flights quicker ›
+                      </p>
+
+                      <p className="text-slate-500 mt-1">
+                        Search and compare fares easier
+                      </p>
+                    </div>
+
+                    <button
+                      type="submit"
+                      className={`${primaryButton} w-full sm:w-auto sm:min-w-[180px] rounded-md`}
+                    >
+                      SEARCH
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          )}
+
+          {/* MANAGE BOOKING */}
+          {activeTab === "MANAGE BOOKING" && (
+            <div className="animate-fadeIn">
+              <h3 className="text-blue-950 text-lg md:text-xl font-semibold mb-5">
+                Manage your booking
+              </h3>
+
+              <p className="text-sm text-slate-600 border-t border-slate-200 pt-5 mb-6">
+                Enter your booking details to manage your itinerary
+              </p>
+
+              <div className="flex flex-wrap gap-5 mb-5 text-sm text-slate-700">
+                <label className="flex items-center gap-2">
+                  <input
+                    type="radio"
+                    name="bookingType"
+                    checked={bookingType === "reference"}
+                    onChange={() => setBookingType("reference")}
+                    className="accent-blue-600 w-4 h-4"
+                  />
+                  Booking reference
+                </label>
+
+                <label className="flex items-center gap-2">
+                  <input
+                    type="radio"
+                    name="bookingType"
+                    checked={bookingType === "ticket"}
+                    onChange={() => setBookingType("ticket")}
+                    className="accent-blue-600 w-4 h-4"
+                  />
+                  E-ticket number
+                </label>
               </div>
 
-              <div className="flex items-center gap-4 pb-3 pt-3">
-                <div className="w-1/2">
-                  <input
-                    className="bg-white w-1/2  rounded-none border p-2 border-slate-400 "
-                    type="text"
-                    name="loc"
-                    placeholder="FROM"
-                    required
-                  />
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <input
+                  type="text"
+                  placeholder={
+                    bookingType === "reference"
+                      ? "Six character booking reference"
+                      : "E-ticket number"
+                  }
+                  className={inputStyle}
+                />
 
+                <input
+                  type="text"
+                  placeholder="Last/Family name (As in Passport)"
+                  className={inputStyle}
+                />
+
+                <button className={`${primaryButton} rounded-md`}>
+                  MANAGE BOOKING
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* CHECK IN */}
+          {activeTab === "CHECK IN" && (
+            <div className="animate-fadeIn">
+              <h3 className="text-blue-950 text-lg md:text-xl font-semibold mb-5">
+                Online Check In
+              </h3>
+
+              <div className="bg-rose-50 border border-rose-100 text-gray-700 p-4 md:p-5 rounded-lg text-sm leading-relaxed mb-6">
+                Singapore Airlines customers flying to South East Asian
+                destinations, Dhaka in Bangladesh, Male in Maldives, Kathmandu
+                in Nepal, Colombo in Sri Lanka, Japan (except SQ12) and South
+                Korea should check in at Terminal 2. For Singapore Airlines
+                flights to other destinations, check-in will remain at Terminal
+                3.
+              </div>
+
+              <div className="flex flex-wrap gap-5 mb-5 text-sm text-slate-700">
+                <label className="flex items-center gap-2">
                   <input
-                    className="bg-white w-1/2 rounded-none border p-2 border-slate-400 focus:border-blue-500 focus:shadow-outline focus:rounded-none pl-10"
-                    type="text"
-                    name="des"
-                    placeholder="TO"
-                    required
+                    type="radio"
+                    name="checkBooking"
+                    defaultChecked
+                    className="accent-blue-600 w-4 h-4"
                   />
+                  Booking reference
+                </label>
+
+                <label className="flex items-center gap-2">
+                  <input
+                    type="radio"
+                    name="checkBooking"
+                    className="accent-blue-600 w-4 h-4"
+                  />
+                  E-ticket number
+                </label>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <input
+                  type="text"
+                  placeholder="Six character booking reference"
+                  className={inputStyle}
+                />
+
+                <input
+                  type="text"
+                  placeholder="Last/Family name (As in Passport)"
+                  className={inputStyle}
+                />
+
+                <button className={`${primaryButton} rounded-md`}>
+                  CHECK IN
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* FLIGHT STATUS */}
+          {activeTab === "FLIGHT STATUS" && (
+            <div className="animate-fadeIn">
+              <h3 className="text-blue-950 text-lg md:text-xl font-semibold mb-5">
+                Get flight status updates
+              </h3>
+
+              <div className="border-t border-slate-200 pt-5">
+                <div className="flex flex-col sm:flex-row justify-between gap-5 mb-6">
+                  <div className="flex flex-wrap gap-5 text-sm text-slate-700">
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="radio"
+                        name="statusType"
+                        checked={statusSearchType === "route"}
+                        onChange={() => setStatusSearchType("route")}
+                        className="accent-blue-600 w-4 h-4"
+                      />
+                      By route
+                    </label>
+
+                    <label className="flex items-center gap-2">
+                      <input
+                        type="radio"
+                        name="statusType"
+                        checked={statusSearchType === "number"}
+                        onChange={() => setStatusSearchType("number")}
+                        className="accent-blue-600 w-4 h-4"
+                      />
+                      By flight number
+                    </label>
+                  </div>
+
+                  <div className="flex bg-slate-100 rounded-full p-1 w-fit">
+                    {["Depart", "Arrive"].map((type) => (
+                      <button
+                        key={type}
+                        onClick={() => setFlightStatusType(type)}
+                        className={`px-5 py-2 text-sm rounded-full transition ${
+                          flightStatusType === type
+                            ? "bg-blue-950 text-white"
+                            : "text-slate-700 hover:text-blue-600"
+                        }`}
+                      >
+                        {type}
+                      </button>
+                    ))}
+                  </div>
                 </div>
 
-                <div className="w-1/2">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  {statusSearchType === "route" ? (
+                    <div className="flex items-center border border-slate-200 rounded-md">
+                      <input
+                        type="text"
+                        placeholder="FROM"
+                        className="w-1/2 min-w-0 p-3 text-sm outline-none"
+                      />
+
+                      <CgAirplane className="text-xl text-blue-950 shrink-0" />
+
+                      <input
+                        type="text"
+                        placeholder="TO"
+                        className="w-1/2 min-w-0 p-3 text-sm outline-none"
+                      />
+                    </div>
+                  ) : (
+                    <input
+                      type="text"
+                      placeholder="Flight number"
+                      className={inputStyle}
+                    />
+                  )}
+
                   <input
-                    className="bg-white w-1/2 rounded-none border p-2 border-slate-400 "
                     type="date"
-                    placeholder="Depart Date"
+                    value={selectedDate}
+                    onChange={(e) => setSelectedDate(e.target.value)}
+                    className={inputStyle}
                   />
 
-                  <input
-                    className="bg-white w-1/2 rounded-none border p-2 border-slate-400 focus:border-blue-500 focus:shadow-outline focus:rounded-none pl-10"
-                    type="date"
-                    placeholder="Return Date"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <div className="flex items-center gap-4">
-                  <select
-                    id="selection"
-                    name="selection"
-                    className="mt-1 block w-full p-2 text-base border-slate-400 sm:text-sm bg-white border"
-                    value={selectedOption}
-                    onChange={handleOptionChange}
-                  >
-                    <option value="economy">Economy</option>
-                    <option value="premium">Premium Economy</option>
-                    <option value="business">Business</option>
-                    <option value="first">First/Suites</option>
-                  </select>
-
-                  <select
-                    id="selection"
-                    name="selection"
-                    className="mt-1 block w-full p-2 text-base border-slate-400 sm:text-sm bg-white border"
-                    value={selectedOption}
-                    onChange={handleOptionChange}
-                  >
-                    <option value="economy">1 Adult</option>
-                    <option value="premium">2 Adult</option>
-                    <option value="business">3 Adult</option>
-                    <option value="first">2 Adult and 2 child</option>
-                  </select>
-
-                  <button
-                    type="submit"
-                    className="border py-2 px-14 uppercase text-sm bg-blue-900 text-white"
-                  >
+                  <button className={`${primaryButton} rounded-md`}>
                     SEARCH
                   </button>
                 </div>
               </div>
             </div>
-          </form>
+          )}
 
-          <div
-            className="h-56"
-            key={tabName[0]}
-            style={{ display: tabName[1] === activeTab ? "block" : "none" }}
-          >
-            <div className="flex justify-between border-b-2">
-              <p>Enter your booking details to manage your itinerary</p>
-            </div>
+          {/* FLIGHT SCHEDULE */}
+          {activeTab === "FLIGHT SCHEDULE" && (
+            <div className="animate-fadeIn">
+              <h3 className="text-blue-950 text-lg md:text-xl font-semibold mb-5">
+                Flight Schedule
+              </h3>
 
-            <div>
-              <label>
-                <input type="radio" name="flights" id="flights" />
-                Booking reference
-              </label>
-
-              <label>
-                <input type="radio" name="flights" id="flights" />
-                E-ticket number
-              </label>
-            </div>
-
-            <div className="flex justify-between p-5">
-              <input
-                className="bg-white rounded-none border p-2 border-slate-400  pr-10 w-full"
-                type="text"
-                placeholder="Six character booking reference"
-              />
-
-              <input
-                className="bg-white rounded-none border p-2 border-slate-400  pr-10 w-full"
-                type="text"
-                placeholder="Last/Family name(As in Passport)"
-              />
-
-              <button className="border py-1.5 w-1/2 uppercase text-sm bg-blue-900 text-white">
-                Manage Booking
-              </button>
-            </div>
-          </div>
-
-          <div
-            className="h-56"
-            key={tabName[0]}
-            style={{ display: tabName[2] === activeTab ? "block" : "none" }}
-          >
-            <div className="bg-rose-100 text-gray-700 p-5 rounded">
-              <p>
-                Singapore Airlines customers flying to South East Asian
-                destinations, Dhaka in Bangladesh, Male in Maldives, Kathmandu
-                in Nepal, Colombo in Sri Lanka, Japan (except SQ12) and South
-                Korea should check in at Terminal 2.For Singapore Airlines
-                flights to other destinations, check-in will remain at Terminal
-                3.
-              </p>
-            </div>
-
-            <div>
-              <label>
-                <input type="radio" name="flights" id="flights" />
-                Booking reference
-              </label>
-
-              <label>
-                <input type="radio" name="flights" id="flights" />
-                E-ticket number
-              </label>
-            </div>
-
-            <div className="flex justify-between p-5">
-              <input
-                className="bg-white rounded-none border p-2 border-slate-400 focus:border-slate-100 focus:rounded-lg pr-10 w-full"
-                type="text"
-                placeholder="Six character booking reference"
-              />
-
-              <input
-                className="bg-white rounded-none border p-2 border-slate-400 focus:border-slate-100 focus:rounded-lg pr-10 w-full"
-                type="text"
-                placeholder="Last/Family name(As in Passport)"
-              />
-
-              <button className="border py-1.5 w-1/2 uppercase text-sm bg-blue-900 text-white">
-                Check in
-              </button>
-            </div>
-          </div>
-
-          <div
-            className="h-56"
-            key={tabName[0]}
-            style={{ display: tabName[3] === activeTab ? "block" : "none" }}
-          >
-            <div className=" border-b-2">
-              <h3>Get flight status updates</h3>
-            </div>
-
-            <div className="flex justify-between">
-              <div>
-                <label>
-                  <input type="radio" name="flights" id="flights" />
-                  By route
-                </label>
-
-                <label>
-                  <input type="radio" name="flights" id="flights" />
-                  By flight numbe
-                </label>
-              </div>
-
-              <div className="flex bg-blue-200 rounded-full p-2">
-                <button className="bg-blue-900 rounded-full px-3">
-                  Depart
-                </button>
-                <button className="rounded-full px-3">Arrive</button>
-              </div>
-            </div>
-
-            <div className="flex p-5">
-              <div className="w-fit border relative">
-                <input
-                  className="bg-white rounded-none border p-2 border-slate-400 focus:border-slate-100 focus:rounded-lg pr-10"
-                  type="text"
-                  placeholder="FROM"
-                />
-                <p className="absolute top-1/2 transform -translate-y-1/2 left-56 bg-white">
-                  <CgAirplane className="text-slate-800" />
+              <div className="border-t border-slate-200 pt-5">
+                <p className="text-sm text-slate-600">
+                  Check flight schedules and plan your journey.
                 </p>
-                <input
-                  className="bg-white rounded-none border p-2 border-slate-400 focus:border-blue-500 focus:shadow-outline focus:rounded-none pl-10"
-                  type="text"
-                  placeholder="TO"
-                />
-              </div>
 
-              <div className="w-full max-w-xs mx-auto">
-                <input
-                  type="date"
-                  value={selectedDate}
-                  onChange={handleDateChange}
-                  className="block w-full px-4 py-2 mt-2 text-gray-700 placeholder-gray-400 border border-slate-400 bg-white"
-                />
+                <p className="text-blue-950 font-medium mt-5">
+                  Tab FLIGHT SCHEDULE Content
+                </p>
               </div>
-
-              <button className="border py-1.5 px-12 uppercase text-sm bg-blue-900 text-white">
-                Search
-              </button>
             </div>
-          </div>
-
-          <div
-            key={tabName[0]}
-            style={{ display: tabName[4] === activeTab ? "block" : "none" }}
-          >
-            Tab {tabName[4]} Content
-          </div>
-        </div>
-      </div>
-      <div>
-        <div className="py-14">
-          {hideTitle ? (
-            <h3 className="text-2xl text-blue-950 font-semibold border-s-4 border-orange-400 px-3">
-              Searching Result
-            </h3>
-          ) : (
-            <></>
           )}
         </div>
+      </div>
 
-        <div>
+      {/* MOBILE NAVIGATION */}
+      <div className="md:hidden flex flex-col gap-2 mt-3">
+        {mobileTabs.map((tab) => (
+          <button
+            key={tab}
+            onClick={() => handleTabClick(tab)}
+            className="w-full bg-white border border-slate-200 rounded-lg px-4 py-4 flex justify-between items-center text-blue-950 font-medium text-sm shadow-sm hover:border-blue-400 hover:bg-blue-50 transition duration-300"
+          >
+            <span>
+              {tab === "BOOK TRIP"
+                ? "Book trips"
+                : tab === "MANAGE BOOKING"
+                  ? "Manage booking"
+                  : tab === "CHECK IN"
+                    ? "Check in"
+                    : tab === "FLIGHT STATUS"
+                      ? "Flight status"
+                      : "Flight schedule"}
+            </span>
+
+            <FaChevronRight className="text-slate-400" />
+          </button>
+        ))}
+      </div>
+
+      {/* SEARCH RESULTS */}
+      <div>
+        {hideTitle && (
+          <div className="py-10">
+            <h3 className="text-2xl text-blue-950 font-semibold border-l-4 border-orange-400 px-3">
+              Searching Result
+            </h3>
+          </div>
+        )}
+
+        <div className="space-y-4">
           {searchData.map((item) => (
-            <FlightShedule key={item._id} item={item}></FlightShedule>
+            <FlightShedule key={item._id} item={item} />
           ))}
         </div>
       </div>

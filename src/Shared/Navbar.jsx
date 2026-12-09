@@ -1,15 +1,13 @@
 import React, { useContext, useState } from "react";
 import { Link } from "react-router-dom";
-import { FaBars } from "react-icons/fa";
-import { FaTimes } from "react-icons/fa";
-import { FaSearch } from "react-icons/fa";
+import { FaBars, FaTimes, FaSearch } from "react-icons/fa";
 import { AuthContext } from "../Provider/AuthProvider";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { logOut, user } = useContext(AuthContext);
 
-  let links = [
+  const links = [
     { name: "PLAN TRAVEL", link: "/" },
     { name: "FLYING WITH US", link: "/" },
     { name: "TRAVEL INFO", link: "/" },
@@ -20,84 +18,132 @@ const Navbar = () => {
     logOut()
       .then(() => {
         console.log("out");
+        setIsOpen(false);
       })
       .catch((error) => console.log(error));
   };
 
+  const closeMenu = () => setIsOpen(false);
+
   return (
-    <nav className="bg-blue-950 shadow-md w-full fixed md:static top-0 left-0 md:px-36">
-      <div className="md:flex justify-between items-center text-sm py-4 ">
-        <div className="font-bold text-lg">
-          <Link to="/">
-            <img src="https://i.ibb.co/MnKKP92/bloh.png" alt="" />
+    <nav className="bg-blue-950 shadow-md w-full fixed top-0 left-0 z-50 md:static">
+      <div className="md:flex justify-between items-center text-sm py-4 px-6 md:px-36">
+        {/* Logo */}
+        <div className="font-bold text-lg relative z-50">
+          <Link to="/" onClick={closeMenu}>
+            <img src="https://i.ibb.co/MnKKP92/bloh.png" alt="Logo" />
           </Link>
         </div>
 
-        <div
+        {/* Mobile Menu Icon */}
+        <button
           onClick={() => setIsOpen(!isOpen)}
-          className="text-black text-3xl absolute right-8 top-6 cursor-pointer md:hidden"
+          className="text-white text-2xl absolute right-6 top-6 z-50 md:hidden"
+          aria-label="Toggle navigation"
         >
-          {isOpen ? <FaTimes></FaTimes> : <FaBars />}
-        </div>
+          {isOpen ? <FaTimes /> : <FaBars />}
+        </button>
 
+        {/* Navigation Links */}
         <ul
-          className={`md:flex md:items-center md:pb-0 pb-12 absolute md:static  md:z-auto z-[-1] left-0 w-full md:w-auto md:pl-0 pl-9 transition-all duration-500 ease-in ${
-            isOpen ? "top-18" : "top-[-490px]"
-          }`}
+          className={`
+            fixed md:static top-0 left-0
+            w-full h-screen md:h-auto
+            bg-blue-950 md:bg-transparent
+            flex flex-col md:flex-row
+            items-center justify-center md:justify-end
+            gap-7 md:gap-0
+            transition-all duration-500 ease-in-out
+            ${
+              isOpen
+                ? "translate-x-0 opacity-100 visible"
+                : "-translate-x-full opacity-0 invisible md:translate-x-0 md:opacity-100 md:visible"
+            }
+            md:flex md:items-center md:w-auto md:z-auto
+          `}
         >
           {links.map((link) => (
-            <li className="md:ml-8  md:my-0 my-7">
+            <li key={link.name} className="md:ml-8">
               <Link
-                key={link.name}
                 to={link.link}
-                className="text-slate-50 hover:text-orange-500 duration-500"
+                onClick={closeMenu}
+                className="text-slate-50 hover:text-orange-500
+                duration-300 transition-all hover:tracking-wider
+                font-medium"
               >
                 {link.name}
               </Link>
             </li>
           ))}
 
+          {/* Dashboard / Contact */}
           {user ? (
-            <>
-              {user?.email == "admin@gmail.com" ? (
-                <>
-                  <li className="md:ml-8  md:my-0 my-7">
-                    <Link
-                      to="/admin"
-                      className="text-slate-50 hover:text-orange-500 duration-500 uppercase"
-                    >
-                      Dashboard
-                    </Link>
-                  </li>
-                </>
-              ) : (
-                <>
-                  <li className="md:ml-8  md:my-0 my-7">
-                    <Link
-                      to="/dash"
-                      className="text-slate-50 hover:text-orange-500 duration-500 uppercase"
-                    >
-                      Dashboard
-                    </Link>
-                  </li>
-                </>
-              )}
-            </>
+            <li className="md:ml-8">
+              <Link
+                to={user?.email === "admin@gmail.com" ? "/admin" : "/dash"}
+                onClick={closeMenu}
+                className="text-slate-50 hover:text-orange-500
+                duration-300 transition-all hover:tracking-wider uppercase"
+              >
+                Dashboard
+              </Link>
+            </li>
           ) : (
-            <>
-              <li className="md:ml-8  md:my-0 my-7">
-                <Link
-                  to="/"
-                  className="text-slate-50 hover:text-orange-500 duration-500 uppercase"
-                >
-                  Contact
-                </Link>
-              </li>
-            </>
+            <li className="md:ml-8">
+              <Link
+                to="/"
+                onClick={closeMenu}
+                className="text-slate-50 hover:text-orange-500
+                duration-300 transition-all hover:tracking-wider uppercase"
+              >
+                Contact
+              </Link>
+            </li>
           )}
+
+          {/* Mobile Authentication */}
+          <li className="flex md:hidden items-center gap-6 text-white mt-4">
+            {user ? (
+              <>
+                <Link to="/dash" onClick={closeMenu}>
+                  <img
+                    src={user?.photoURL}
+                    className="rounded-full w-9 h-9 object-cover"
+                    alt="Profile"
+                  />
+                </Link>
+
+                <button
+                  onClick={handleLogOut}
+                  className="hover:text-orange-500 transition duration-300"
+                >
+                  LOG-OUT
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  to="/login"
+                  onClick={closeMenu}
+                  className="hover:text-orange-500 transition duration-300"
+                >
+                  LOG-IN
+                </Link>
+
+                <Link
+                  to="/register"
+                  onClick={closeMenu}
+                  className="hover:text-orange-500 transition duration-300"
+                >
+                  SIGN UP
+                </Link>
+              </>
+            )}
+          </li>
         </ul>
 
-        <div className="md:flex md:items-center hidden text-slate-50 ">
+        {/* Desktop Authentication */}
+        <div className="hidden md:flex md:items-center text-slate-50">
           {user ? (
             <>
               <div
@@ -107,13 +153,18 @@ const Navbar = () => {
                 <Link to="/dash">
                   <img
                     src={user?.photoURL}
-                    className="rounded-full w-7"
+                    className="rounded-full w-7 h-7 object-cover"
                     alt="Photo"
                   />
                 </Link>
               </div>
+
               <p className="px-2">|</p>
-              <button onClick={handleLogOut} className=" md:me-5">
+
+              <button
+                onClick={handleLogOut}
+                className="md:me-5 hover:text-orange-500 transition duration-300"
+              >
                 LOG-OUT
               </button>
             </>
@@ -122,11 +173,18 @@ const Navbar = () => {
               <button>
                 <FaSearch />
               </button>
-              <Link to={`/login`} className="hover:text-gray-300 px-4">
+
+              <Link
+                to="/login"
+                className="hover:text-orange-500 transition duration-300 px-4"
+              >
                 LOG-IN
               </Link>
 
-              <Link to={`/register`} className="hover:text-gray-300 px-4">
+              <Link
+                to="/register"
+                className="hover:text-orange-500 transition duration-300 px-4"
+              >
                 SIGN UP
               </Link>
             </>

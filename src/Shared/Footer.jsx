@@ -8,79 +8,97 @@ import { FaInbox, FaLocationArrow, FaPhone } from "react-icons/fa";
 
 const Footer = () => {
   return (
-    <div className="bg-blue-950 md:px-36">
-      <footer className="footer justify-between py-10   text-base-content">
-        <div>
+    <div className="bg-blue-950 px-5 sm:px-8 md:px-36">
+      <footer className="footer flex flex-col md:flex-row justify-between gap-8 md:gap-0 py-10 text-base-content">
+        {/* Logo */}
+        <div className="w-full md:w-auto">
           <div className="font-bold text-lg w-full">
             <Link to="/">
-              <img src="https://i.ibb.co/MnKKP92/bloh.png" alt="" />
+              <img src="https://i.ibb.co/MnKKP92/bloh.png" alt="Logo" />
             </Link>
           </div>
 
-          <p className="md:w-96 w-80">
+          <p className="w-full md:w-96 mt-3">
             Book and manage flights on the go. Jet off on app-exclusive fares.
             Travel seamlessly with the SingaporeAir mobile app now.
           </p>
         </div>
 
-        <div className="w-full ">
+        {/* Contact */}
+        <div className="w-full md:w-auto">
           <span className="footer-title">Contact</span>
+
           <p className="flex gap-3 items-center">
-            <FaLocationArrow></FaLocationArrow> 20 School Ln, Rose Valley, PA,
-            19063
+            <FaLocationArrow className="shrink-0" />
+            20 School Ln, Rose Valley, PA, 19063
           </p>
+
           <p className="flex gap-3 items-center">
-            <FaPhone></FaPhone> +44 1223 200000
+            <FaPhone className="shrink-0" />
+            +44 1223 200000
           </p>
+
           <p className="flex gap-3 items-center">
-            <FaPhone></FaPhone>+44 0870 4500000 (fax)
+            <FaPhone className="shrink-0" />
+            +44 0870 4500000 (fax)
           </p>
+
           <p className="flex gap-3 items-center">
-            <FaInbox></FaInbox>info@example.com
+            <FaInbox className="shrink-0" />
+            info@example.com
           </p>
         </div>
       </footer>
 
-      <div className="md:flex justify-between">
-        <div>
+      {/* Social & Newsletter */}
+      <div className="flex flex-col md:flex-row justify-between gap-6 md:gap-0">
+        {/* Social */}
+        <div className="w-full md:w-auto">
           <span className="footer-title">Connect with us</span>
+
           <div className="flex py-5 space-x-5">
             <Link to="https://twitter.com/">
-              <img src={twitter} alt="" />
+              <img src={twitter} alt="Twitter" />
             </Link>
+
             <Link to="https://www.facebook.com/">
-              <img src={fb} alt="" />
+              <img src={fb} alt="Facebook" />
             </Link>
+
             <Link to="https://www.pinterest.com/">
-              <img src={pin} alt="" />
+              <img src={pin} alt="Pinterest" />
             </Link>
+
             <Link to="https://www.instagram.com/">
-              <img src={instagram} alt="" />
+              <img src={instagram} alt="Instagram" />
             </Link>
           </div>
         </div>
 
-        <div>
-          <div>
-            <span className="footer-title">Newsletter</span>
-            <div className="form-control w-80 py-5">
-              <div className="relative">
-                <input
-                  type="text"
-                  placeholder="Your Email Address"
-                  className="input input-bordered w-full pr-16"
-                />
-                <button className="btn btn-outline btn-secondary absolute top-0 right-0 rounded-l-none">
-                  Subscribe
-                </button>
-              </div>
+        {/* Newsletter */}
+        <div className="w-full md:w-auto">
+          <span className="footer-title">Newsletter</span>
+
+          <div className="form-control w-full md:w-80 py-5">
+            <div className="relative">
+              <input
+                type="email"
+                placeholder="Your Email Address"
+                className="input input-bordered w-full pr-24"
+              />
+
+              <button className="btn btn-outline btn-secondary absolute top-0 right-0 rounded-l-none">
+                Subscribe
+              </button>
             </div>
           </div>
         </div>
       </div>
-      <div className="text-center p-5">
-        <p className="text-sm text-stone-500">
-          @2023 Tishan Sarker.All rights reserved.
+
+      {/* Copyright */}
+      <div className="text-center border-t border-white/10 p-5">
+        <p className="text-xs sm:text-sm text-slate-400">
+          ©2023 Tishan Sarker. All rights reserved.
         </p>
       </div>
     </div>
