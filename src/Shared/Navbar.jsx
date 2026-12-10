@@ -69,7 +69,7 @@ const Navbar = () => {
                 onClick={closeMenu}
                 className="text-slate-50 hover:text-orange-500
                 duration-300 transition-all hover:tracking-wider
-                font-medium"
+                "
               >
                 {link.name}
               </Link>
@@ -170,16 +170,14 @@ const Navbar = () => {
             </>
           ) : (
             <>
-              <button>
-                <FaSearch />
-              </button>
-
               <Link
                 to="/login"
                 className="hover:text-orange-500 transition duration-300 px-4"
               >
                 LOG-IN
               </Link>
+
+              <p>|</p>
 
               <Link
                 to="/register"

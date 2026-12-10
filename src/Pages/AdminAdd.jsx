@@ -1,189 +1,335 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import Swal from "sweetalert2";
 
 const AdminAdd = () => {
+  const [loading, setLoading] = useState(false);
+
   const HandleAddFlight = (event) => {
     event.preventDefault();
+
     const form = event.target;
-    const from_location = form.from.value;
-    const to_location = form.to.value;
-    const departure_date = form.dep.value;
-    const arrival_date = form.arr.value;
-    const departure_time = form.depTime.value;
-    const arrival_time = form.arrTime.value;
-    const airport_name = form.airport.value;
-    const total_journey_time = form.jourTime.value;
-    const flight_class_type = form.category.value;
-    const ticket_price = form.price.value;
+
     const flightDetails = {
-      from_location,
-      to_location,
-      departure_date,
-      arrival_date,
-      departure_time,
-      arrival_time,
-      airport_name,
-      total_journey_time,
-      flight_class_type,
-      ticket_price,
+      from_location: form.from.value,
+      to_location: form.to.value,
+      departure_date: form.dep.value,
+      arrival_date: form.arr.value,
+      departure_time: form.depTime.value,
+      arrival_time: form.arrTime.value,
+      airport_name: form.airport.value,
+      total_journey_time: form.jourTime.value,
+      flight_class_type: form.category.value,
+      ticket_price: form.price.value,
     };
 
-    console.log(flightDetails);
-    fetch(`http://localhost:5000/search`, {
+    setLoading(true);
+
+    fetch("http://localhost:5000/search", {
       method: "POST",
       headers: {
         "content-type": "application/json",
       },
       body: JSON.stringify(flightDetails),
     })
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error("Failed to add flight");
+        return res.json();
+      })
       .then((data) => {
-        console.log(data);
         if (data.insertedId) {
+          form.reset();
+
           Swal.fire({
-            title: "Flight Added Successfully !!!",
-            text: "Do you want to continue",
+            title: "Flight Added Successfully!",
+            text: "Your new flight has been added.",
             icon: "success",
             confirmButtonText: "Continue",
+            confirmButtonColor: "#2563eb",
           });
+        } else {
+          throw new Error("Flight was not added");
         }
-      });
+      })
+      .catch((error) => {
+        console.error(error);
 
-    form.reset();
+        Swal.fire({
+          title: "Something Went Wrong!",
+          text: "Unable to add flight. Please try again.",
+          icon: "error",
+          confirmButtonColor: "#dc2626",
+        });
+      })
+      .finally(() => setLoading(false));
   };
 
+  const inputStyle =
+    "input input-bordered w-full bg-slate-50 border-slate-200 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-200 rounded-xl";
+
+  const labelStyle = "block text-sm font-semibold text-slate-700 mb-2";
+
   return (
-    <div className="mx-14 my-10">
-      <div className="w-full my-10">
-        <div className="w-50 text-center">
-          <h3 className="text-slate-700 text-xl font-semibold">Admin Panel</h3>
-        </div>
+    <div className="min-h-screen bg-slate-100 px-4 py-8 md:px-8 lg:px-12 pt-28 sm:pt-8">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-8">
+          <div>
+            <p className="text-sm font-semibold text-blue-600 uppercase tracking-wider">
+              Management System
+            </p>
 
-        <div className="w-full my-10">
-          <div className="w-50 text-center">
-            <Link to="/admin">
-              <button className="btn btn-primary normal-case  me-1">
-                Show FLIGHT
-              </button>
-            </Link>
-            <button className="btn btn-outline btn-primary normal-case  me-1">
-              ADD FLIGHT
-            </button>
+            <h1 className="text-2xl md:text-3xl font-bold text-slate-800 mt-1">
+              Admin Dashboard
+            </h1>
 
-            <Link to="/ticket">
-              <button className="btn btn-primary normal-case  me-1">
-                SHOW TICKET
-              </button>
-            </Link>
-            <button className="btn btn-primary normal-case me-1">
-              CUSTOMER
-            </button>
+            <p className="text-slate-500 mt-1">
+              Create and manage your flight information.
+            </p>
+          </div>
+
+          <div className="bg-white px-5 py-3 rounded-xl border border-slate-200 shadow-sm">
+            <p className="text-sm text-slate-500">Admin Panel</p>
+            <p className="font-bold text-blue-600">Add New Flight</p>
           </div>
         </div>
-      </div>
 
-      {/* upload flight from */}
-      <div className="mx-auto my-8 py-10 px-9 w-1/2 text-center border-2 rounded-md ">
-        <h3 className="text-xl mb-8 text-slate-700">Flight Information</h3>
-        <form onSubmit={HandleAddFlight} className="space-y-5">
-          <div className="flex gap-5">
-            <input
-              type="text"
-              placeholder="From"
-              name="from"
-              className="input input-bordered bg-slate-200 block w-full  "
-              required
-            />
-
-            <input
-              type="text"
-              placeholder="To"
-              name="to"
-              className="input input-bordered bg-slate-200 block w-full  "
-              required
-            />
-          </div>
-          <div className="flex gap-5">
-            <input
-              type="text"
-              placeholder="Price"
-              name="price"
-              className="input input-bordered bg-slate-200 block w-full  "
-              required
-            />
-            <input
-              type="text"
-              placeholder="Journey Time"
-              name="jourTime"
-              className="input input-bordered bg-slate-200 block w-full  "
-              required
-            />
-            <select
-              className="select  bg-slate-200 w-full max-w-xs"
-              name="category"
+        {/* Navigation */}
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <Link
+              to="/admin"
+              className="bg-slate-100 text-slate-700 rounded-xl py-3 px-2 text-center font-semibold text-sm hover:bg-blue-100 hover:text-blue-700 transition"
             >
-              <option>Economy</option>
-              <option>Fast Class</option>
-              <option>Premium</option>
-              <option>Business</option>
-            </select>
+              ✈ SHOW FLIGHT
+            </Link>
+
+            <Link
+              to="/add"
+              className="bg-blue-600 text-white rounded-xl py-3 px-2 text-center font-semibold text-sm hover:bg-blue-700 transition"
+            >
+              + ADD FLIGHT
+            </Link>
+
+            <Link
+              to="/ticket"
+              className="bg-slate-100 text-slate-700 rounded-xl py-3 px-2 text-center font-semibold text-sm hover:bg-blue-100 hover:text-blue-700 transition"
+            >
+              🎫 SHOW TICKET
+            </Link>
+
+            <Link
+              to="/customer"
+              className="bg-slate-100 text-slate-700 rounded-xl py-3 px-2 text-center font-semibold text-sm hover:bg-blue-100 hover:text-blue-700 transition"
+            >
+              👥 CUSTOMER
+            </Link>
           </div>
-          <div className="flex gap-5">
-            <input
-              type="text"
-              placeholder="Departure Date"
-              name="dep"
-              className="input input-bordered bg-slate-200 block w-full  "
-              required
-            />
-            <input
-              type="text"
-              placeholder="Arrival Date"
-              name="arr"
-              className="input input-bordered bg-slate-200 block w-full  "
-              required
-            />
-          </div>
-          <input
-            type="text"
-            placeholder="Airport"
-            name="airport"
-            className="input input-bordered bg-slate-200 block w-full  "
-            required
-          />
-          <div className="flex gap-5">
-            <input
-              type="text"
-              placeholder="Departure Time"
-              name="depTime"
-              className="input input-bordered bg-slate-200 block w-full  "
-              required
-            />
-            <input
-              type="text"
-              placeholder="Arrival Time"
-              name="arrTime"
-              className="input input-bordered bg-slate-200 block w-full  "
-              required
-            />
+        </div>
+
+        {/* Form Container */}
+        <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          {/* Form Header */}
+          <div className="bg-gradient-to-r from-blue-700 to-blue-500 px-6 py-7 md:px-8">
+            <div className="flex items-center gap-3">
+              <div className="bg-white/20 rounded-xl p-3 text-2xl">✈️</div>
+
+              <div>
+                <h2 className="text-xl md:text-2xl font-bold text-white">
+                  Flight Information
+                </h2>
+
+                <p className="text-blue-100 text-sm mt-1">
+                  Fill in the details to add a new flight.
+                </p>
+              </div>
+            </div>
           </div>
 
-          <div className="flex mx-auto space-x-3 md:w-72">
-            <input
-              className="btn btn-outline btn-secondary w-full normal-case"
-              type="submit"
-              value="Add Flight"
-            />
-          </div>
-          <div className="text-sm ">
-            <span>Check the flight list? </span>
-            <span className="text-green-600 underline">
-              {" "}
-              <Link to="/admin"> Go</Link>
-            </span>
-          </div>
-        </form>
+          {/* Form Body */}
+          <form onSubmit={HandleAddFlight} className="p-5 md:p-8 space-y-7">
+            {/* Route Information */}
+            <div>
+              <h3 className="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                <span className="text-blue-600">01.</span>
+                Route Information
+              </h3>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                  <label className={labelStyle}>From Location</label>
+
+                  <input
+                    type="text"
+                    placeholder="e.g. Dhaka"
+                    name="from"
+                    className={inputStyle}
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className={labelStyle}>To Location</label>
+
+                  <input
+                    type="text"
+                    placeholder="e.g. London"
+                    name="to"
+                    className={inputStyle}
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="border-t border-slate-100"></div>
+
+            {/* Flight Details */}
+            <div>
+              <h3 className="text-lg font-bold text-slate-800 mb-4">
+                <span className="text-blue-600">02.</span> Flight Details
+              </h3>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                  <label className={labelStyle}>Ticket Price</label>
+
+                  <input
+                    type="number"
+                    placeholder="Enter ticket price"
+                    name="price"
+                    min="1"
+                    className={inputStyle}
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className={labelStyle}>Journey Duration</label>
+
+                  <input
+                    type="text"
+                    placeholder="e.g. 5 Hours 30 Minutes"
+                    name="jourTime"
+                    className={inputStyle}
+                    required
+                  />
+                </div>
+
+                <div className="md:col-span-2">
+                  <label className={labelStyle}>Flight Class</label>
+
+                  <select
+                    className="select select-bordered w-full bg-slate-50 border-slate-200 rounded-xl focus:outline-none focus:border-blue-500"
+                    name="category"
+                    required
+                  >
+                    <option value="Economy">Economy</option>
+                    <option value="First Class">First Class</option>
+                    <option value="Premium">Premium</option>
+                    <option value="Business">Business</option>
+                  </select>
+                </div>
+
+                <div className="md:col-span-2">
+                  <label className={labelStyle}>Airport Name</label>
+
+                  <input
+                    type="text"
+                    placeholder="Enter airport name"
+                    name="airport"
+                    className={inputStyle}
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="border-t border-slate-100"></div>
+
+            {/* Date & Time */}
+            <div>
+              <h3 className="text-lg font-bold text-slate-800 mb-4">
+                <span className="text-blue-600">03.</span> Departure & Arrival
+                Schedule
+              </h3>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                  <label className={labelStyle}>Departure Date</label>
+
+                  <input
+                    type="date"
+                    name="dep"
+                    className={inputStyle}
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className={labelStyle}>Arrival Date</label>
+
+                  <input
+                    type="date"
+                    name="arr"
+                    className={inputStyle}
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className={labelStyle}>Departure Time</label>
+
+                  <input
+                    type="time"
+                    name="depTime"
+                    className={inputStyle}
+                    required
+                  />
+                </div>
+
+                <div>
+                  <label className={labelStyle}>Arrival Time</label>
+
+                  <input
+                    type="time"
+                    name="arrTime"
+                    className={inputStyle}
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Submit Button */}
+            <div className="pt-3">
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-bold py-3.5 rounded-xl shadow-md shadow-blue-200 transition duration-300"
+              >
+                {loading ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <span className="loading loading-spinner loading-sm"></span>
+                    Adding Flight...
+                  </span>
+                ) : (
+                  "+ ADD NEW FLIGHT"
+                )}
+              </button>
+
+              <p className="text-center text-sm text-slate-500 mt-5">
+                Want to check your flight list?{" "}
+                <Link
+                  to="/admin"
+                  className="text-blue-600 font-semibold hover:underline"
+                >
+                  View All Flights
+                </Link>
+              </p>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   );

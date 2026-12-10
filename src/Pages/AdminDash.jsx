@@ -1,40 +1,40 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLoaderData } from "react-router-dom";
-import FlightShedule from "./FlightShedule";
 import Swal from "sweetalert2";
 
 const AdminDash = () => {
   const searchData = useLoaderData();
-  const [userOwnFlight, setUserOwnFlight] = useState([searchData]);
+  const [userOwnFlight, setUserOwnFlight] = useState([]);
   const [ticketInfo, setTicketInfo] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetch("http://localhost:5000/ticket")
       .then((response) => response.json())
-      .then((data) => setTicketInfo(data));
+      .then((data) => setTicketInfo(data))
+      .catch((error) => console.error(error))
+      .finally(() => setLoading(false));
   }, []);
 
   useEffect(() => {
-    // Filter the userOwnFlight based on the ticketInfo.flight_id
-    if (ticketInfo.length > 0) {
+    if (Array.isArray(searchData)) {
       const filteredFlights = searchData.filter(
         (flight) =>
-          !ticketInfo.some((ticket) => ticket.flight_id === flight._id)
+          !ticketInfo.some((ticket) => ticket.flight_id === flight._id),
       );
+
       setUserOwnFlight(filteredFlights);
-    } else {
-      setUserOwnFlight(searchData);
     }
   }, [ticketInfo, searchData]);
 
   const handleDeleteBtn = (id) => {
     Swal.fire({
       title: "Are you sure?",
-      text: "You won't be able to revert this Flight!",
+      text: "You won't be able to revert this flight!",
       icon: "warning",
       showCancelButton: true,
-      confirmButtonColor: "#d33",
-      cancelButtonColor: "#3085d6",
+      confirmButtonColor: "#dc2626",
+      cancelButtonColor: "#64748b",
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
@@ -43,110 +43,222 @@ const AdminDash = () => {
         })
           .then((res) => res.json())
           .then((data) => {
-            console.log(data);
             if (data.deletedCount > 0) {
-              let remain = userOwnFlight.filter((ownToy) => ownToy._id !== id);
-              setUserOwnFlight(remain);
-            }
-          });
+              setUserOwnFlight((prev) =>
+                prev.filter((flight) => flight._id !== id),
+              );
 
-        Swal.fire("Deleted!", "Your Flight has been deleted.", "success");
+              Swal.fire("Deleted!", "Your flight has been deleted.", "success");
+            }
+          })
+          .catch(() => {
+            Swal.fire("Error!", "Failed to delete flight.", "error");
+          });
       }
     });
   };
 
   return (
-    <div className="mx-14 my-10">
-      <div className="w-full my-10">
-        <div className="w-50 text-center">
-          <h3 className="text-slate-700 text-xl font-semibold">Admin Panel</h3>
-        </div>
+    <div className="min-h-screen bg-slate-100 px-4 py-8 md:px-8 lg:px-12 pt-28 sm:pt-8">
+      {/* Dashboard Header */}
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
+          <div>
+            <p className="text-blue-600 font-semibold text-sm uppercase tracking-wider">
+              Management System
+            </p>
+            <h1 className="text-2xl md:text-3xl font-bold text-slate-800 mt-1">
+              Admin Dashboard
+            </h1>
+            <p className="text-slate-500 mt-1">
+              Manage your flights and bookings easily.
+            </p>
+          </div>
 
-        <div className="w-full my-10">
-          <div className="w-50 text-center">
-            <h3 className="btn btn-outline btn-primary normal-case  me-1">
-              SHOW FLIGHT
-            </h3>
-            <Link to="/add">
-              <button className="btn btn-primary normal-case  me-1">
-                ADD FLIGHT
-              </button>
-            </Link>
-
-            <Link to="/ticket">
-              <button className="btn btn-primary normal-case  me-1">
-                SHOW TICKET
-              </button>
-            </Link>
-            <button className="btn btn-primary normal-case me-1">
-              CUSTOMER
-            </button>
+          <div className="bg-white shadow-sm rounded-xl px-5 py-3 border border-slate-200">
+            <p className="text-sm text-slate-500">Available Flights</p>
+            <h2 className="text-2xl font-bold text-blue-600">
+              {userOwnFlight.length}
+            </h2>
           </div>
         </div>
 
-        <div>
-          {userOwnFlight.map((item) => (
-            <div key={item._id}>
-              <div className="border border-slate-300 w-full flex justify-between mb-4 bg-slate-50">
-                <div className="py-3 ps-4">
-                  <p className="inline pe-2 text-xl text-blue-800 font-bold">
-                    {item.from_location}
-                  </p>
-                  <span className="text-xl text-blue-800 font-bold">
-                    {item.departure_time}
+        {/* Dashboard Navigation */}
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <Link
+              to="/admin"
+              className="bg-blue-600 text-white rounded-xl py-3 px-2 text-center font-semibold text-sm hover:bg-blue-700 transition"
+            >
+              ✈ SHOW FLIGHT
+            </Link>
+
+            <Link
+              to="/add"
+              className="bg-slate-100 text-slate-700 rounded-xl py-3 px-2 text-center font-semibold text-sm hover:bg-blue-100 hover:text-blue-700 transition"
+            >
+              + ADD FLIGHT
+            </Link>
+
+            <Link
+              to="/ticket"
+              className="bg-slate-100 text-slate-700 rounded-xl py-3 px-2 text-center font-semibold text-sm hover:bg-blue-100 hover:text-blue-700 transition"
+            >
+              🎫 SHOW TICKET
+            </Link>
+
+            <Link
+              to="/customer"
+              className="bg-slate-100 text-slate-700 rounded-xl py-3 px-2 text-center font-semibold text-sm hover:bg-blue-100 hover:text-blue-700 transition"
+            >
+              👥 CUSTOMER
+            </Link>
+          </div>
+        </div>
+
+        {/* Flight Section */}
+        <div className="mb-5 flex justify-between items-center">
+          <div>
+            <h2 className="text-xl font-bold text-slate-800">
+              Available Flights
+            </h2>
+            <p className="text-sm text-slate-500">
+              View and manage all available flights.
+            </p>
+          </div>
+        </div>
+
+        {/* Loading */}
+        {loading ? (
+          <div className="flex justify-center py-16">
+            <span className="loading loading-spinner loading-lg text-blue-600"></span>
+          </div>
+        ) : userOwnFlight.length === 0 ? (
+          <div className="bg-white rounded-2xl border border-slate-200 text-center py-16 px-4">
+            <div className="text-5xl mb-4">✈️</div>
+            <h3 className="text-xl font-bold text-slate-700">
+              No Flights Available
+            </h3>
+            <p className="text-slate-500 mt-2 mb-5">
+              Add a new flight to get started.
+            </p>
+            <Link
+              to="/add"
+              className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
+            >
+              Add New Flight
+            </Link>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {userOwnFlight.map((item) => (
+              <div
+                key={item._id}
+                className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition duration-300"
+              >
+                {/* Flight Card Header */}
+                <div className="bg-gradient-to-r from-blue-700 to-blue-500 p-4 text-white flex justify-between items-center">
+                  <div>
+                    <p className="text-xs text-blue-100 uppercase tracking-wider">
+                      Flight Route
+                    </p>
+                    <h3 className="text-lg font-bold mt-1">
+                      {item.from_location} → {item.to_location}
+                    </h3>
+                  </div>
+
+                  <span className="bg-white/20 rounded-lg px-3 py-2 text-xs font-semibold">
+                    {item.flight_class_type}
                   </span>
-                  <p className="text-black font-semibold">Hazrat Shahjalal</p>
-                  <p className="text-sm font-semibold">{item.departure_date}</p>
                 </div>
 
-                <div className="grid place-content-center text-center">
-                  <p className="text-sm font-semibold text-black">One-stops</p>
-                  <p className="border-t-2 border-orange-500 min-w-52"></p>
-                  <p className="text-sm font-semibold text-black">
-                    {item.total_journey_time}
-                  </p>
-                </div>
-
-                <div className=" min-w-40 py-3">
-                  <p className="inline pe-2 text-xl text-blue-800 font-bold">
-                    {item.to_location}
-                  </p>
-                  <span className="text-xl text-blue-800 font-bold">
-                    {item.arrival_time}
-                  </span>
-                  <p className="text-black font-semibold">
-                    {item.airport_name}
-                  </p>
-                  <p className="text-sm font-semibold">{item.arrival_date}</p>
-                </div>
-                <div className="border">
-                  <Link to={`/user/${item._id}`}>
-                    <button className="">
-                      <p className="bg-stone-700 text-white w-48 py-2 uppercase font-semibold">
-                        {item.flight_class_type}
+                {/* Flight Details */}
+                <div className="p-5">
+                  <div className="flex justify-between items-center gap-2">
+                    {/* Departure */}
+                    <div className="flex-1">
+                      <p className="text-2xl md:text-3xl font-bold text-slate-800">
+                        {item.departure_time}
                       </p>
-                      <div className=" hover:bg-stone-500 ">
-                        <p className="uppercase hover:text-white text-black text-xl font-semibold pt-2">
-                          {item.ticket_price}
-                        </p>
-                        <p className="uppercase  text-black font-semibold pb-2 text-sm">
-                          per adult
-                        </p>
-                      </div>
-                    </button>
-                  </Link>
+                      <p className="font-bold text-blue-700 mt-1">
+                        {item.from_location}
+                      </p>
+                      <p className="text-xs text-slate-500 mt-1">
+                        {item.departure_date}
+                      </p>
+                      <p className="text-xs text-slate-500 mt-2">
+                        Hazrat Shahjalal
+                      </p>
+                    </div>
 
-                  <div
-                    onClick={() => handleDeleteBtn(item._id)}
-                    className="border flex justify-center items-center bg-transparent hover:bg-red-500 text-white p-2"
-                  >
-                    <button className="items-center">REMOVE</button>
+                    {/* Journey */}
+                    <div className="flex-1 text-center px-1">
+                      <p className="text-xs text-slate-500 mb-2">One Stop</p>
+
+                      <div className="flex items-center gap-1">
+                        <div className="h-[2px] bg-blue-500 flex-1"></div>
+                        <span className="text-blue-600 text-xl">✈</span>
+                        <div className="h-[2px] bg-blue-500 flex-1"></div>
+                      </div>
+
+                      <p className="text-xs font-semibold text-slate-600 mt-2">
+                        {item.total_journey_time}
+                      </p>
+                    </div>
+
+                    {/* Arrival */}
+                    <div className="flex-1 text-right">
+                      <p className="text-2xl md:text-3xl font-bold text-slate-800">
+                        {item.arrival_time}
+                      </p>
+                      <p className="font-bold text-blue-700 mt-1">
+                        {item.to_location}
+                      </p>
+                      <p className="text-xs text-slate-500 mt-1">
+                        {item.arrival_date}
+                      </p>
+                      <p className="text-xs text-slate-500 mt-2">
+                        {item.airport_name}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Divider */}
+                  <div className="border-t border-dashed border-slate-300 my-5"></div>
+
+                  {/* Price & Actions */}
+                  <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div className="text-center sm:text-left">
+                      <p className="text-xs text-slate-500 uppercase">
+                        Ticket Price
+                      </p>
+                      <h3 className="text-2xl font-bold text-blue-700">
+                        ৳ {item.ticket_price}
+                      </h3>
+                      <p className="text-xs text-slate-500">Per Adult</p>
+                    </div>
+
+                    <div className="flex gap-2 w-full sm:w-auto">
+                      <Link
+                        to={`/user/${item._id}`}
+                        className="flex-1 sm:flex-none text-center bg-blue-600 text-white px-5 py-3 rounded-lg text-sm font-semibold hover:bg-blue-700 transition"
+                      >
+                        VIEW DETAILS
+                      </Link>
+
+                      <button
+                        onClick={() => handleDeleteBtn(item._id)}
+                        className="flex-1 sm:flex-none bg-red-50 text-red-600 border border-red-200 px-5 py-3 rounded-lg text-sm font-semibold hover:bg-red-600 hover:text-white transition"
+                      >
+                        REMOVE
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

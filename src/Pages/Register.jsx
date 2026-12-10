@@ -1,96 +1,203 @@
-import React, { useState } from 'react';
-import { useContext } from 'react';
-import { FaGoogle } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
-import Swal from 'sweetalert2';
-import { AuthContext } from '../Provider/AuthProvider';
+import React, { useContext, useState } from "react";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { Link, useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
+import { AuthContext } from "../Provider/AuthProvider";
 
 const Register = () => {
+  const [show, setShow] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-    const [show, setShow] = useState(false);
+  const { createUser, logOut, userUpdateData } = useContext(AuthContext);
 
-    const { createUser, logOut, userUpdateData } = useContext(AuthContext);
+  const navigate = useNavigate();
 
-   // useTitle("Register");
+  const handleSignUpForm = async (event) => {
+    event.preventDefault();
 
+    const form = event.target;
 
-    const handleSignUpForm = (event) => {
+    const name = form.name.value;
+    const email = form.email.value;
+    const pass = form.password.value;
+    const photo = form.image.value;
 
-
-        event.preventDefault();
-
-        const form = event.target;
-        const email = form.email.value;
-        const pass = form.password.value;
-        const name = form.name.value;
-        const photo = form.image.value;
-
-
-        createUser(email, pass)
-            .then(result => {
-                const logUser = result.user;
-                form.reset();
-
-
-                userUpdateData(logUser, name, photo)
-                    .then(() => {
-
-                    }).catch((error) => {
-                        console.log(error);
-                    });
-
-                logOut();
-
-                Swal.fire({
-                    title: 'Congratulations!!! Your account has been successfully created',
-                    text: 'Do you want to continue',
-                    icon: 'success',
-                    confirmButtonText: 'Continue'
-                })
-            })
-            .catch(error => {
-
-                Swal.fire({
-                    title: 'Opps !!! Registration Unsuccessful',
-                    text: `${error.message}`,
-                    icon: 'error',
-                    confirmButtonText: 'Continue'
-                })
-            })
-
+    if (pass.length < 6) {
+      Swal.fire({
+        title: "Weak Password!",
+        text: "Password must be at least 6 characters long.",
+        icon: "warning",
+      });
+      return;
     }
 
+    try {
+      setLoading(true);
 
+      // Create Firebase User
+      const result = await createUser(email, pass);
+      const logUser = result.user;
 
-    return (
-        <div className='w-full'>
+      // Update User Profile
+      await userUpdateData(logUser, name, photo);
 
-            <div className='mx-auto my-8 py-10 px-9 w-1/2 text-center space-y-5 border-2 rounded-lg border-slate-400'>
-                <h3 className='text-xl text-sky-900'>Create Account</h3>
-                <form onSubmit={handleSignUpForm} className='space-y-5'>
-                    <input type="text" placeholder="Full Name" name='name' className="input input-bordered input-primary bg-slate-200 block w-full  " />
-                    <input type="email" placeholder="Your Email" name='email' className="input input-bordered input-primary bg-slate-200 block w-full  " required />
-                    <input type="text" placeholder="Photo Url" name='image' className="input input-bordered input-primary bg-slate-200 block w-full  " required />
-                    <div>
-                        <input type={show ? "text" : "password"} placeholder="Password" name='password' className="input input-bordered input-primary bg-slate-200 block w-full " required />
-                        <p onClick={() => setShow(!show)} className='text-start text-sm text-sky-900'><small>
-                            {
-                                show ? <span className="link link-hover">Hide Password</span> : <span className="link link-hover">Show Password</span>
-                            }
-                        </small></p>
+      // Logout after registration
+      await logOut();
 
-                    </div>
-                    <div className='flex mx-auto space-x-3 md:w-72'>
-                        <button className="btn btn-outline btn-primary bg-slate-200 w-full normal-case">Create</button>
-                    </div>
-                    <div className='text-sm text-sky-900'>
-                        <span>Already have an account? </span>
-                        <span className="underline hover:text-black"> <Link to='/login'>Login</Link></span>
-                    </div>
-                </form>
+      form.reset();
+
+      await Swal.fire({
+        title: "Congratulations!",
+        text: "Your account has been successfully created.",
+        icon: "success",
+        confirmButtonText: "Continue",
+        confirmButtonColor: "#2563eb",
+      });
+
+      navigate("/login", { replace: true });
+    } catch (error) {
+      Swal.fire({
+        title: "Registration Unsuccessful!",
+        text: error.message,
+        icon: "error",
+        confirmButtonText: "Try Again",
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-100 flex items-center justify-center px-4 py-10 sm:px-6 pt-28 sm:pt-8">
+      <div className="w-full max-w-md">
+        {/* Register Card */}
+        <div className="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+          {/* Header */}
+          <div className="bg-slate-800 px-6 py-8 text-center">
+            <div className="bg-blue-500/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+              <span className="text-3xl">✈️</span>
             </div>
+
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">
+              Create Account
+            </h2>
+
+            <p className="text-slate-300 text-sm mt-2">
+              Join us and start your flight journey.
+            </p>
+          </div>
+
+          {/* Form */}
+          <div className="p-6 sm:p-8">
+            <form onSubmit={handleSignUpForm} className="space-y-5">
+              {/* Full Name */}
+              <div>
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
+                  Full Name
+                </label>
+
+                <input
+                  type="text"
+                  placeholder="Enter your full name"
+                  name="name"
+                  className="w-full p-3 border border-slate-300 rounded-lg bg-white text-slate-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
+                  required
+                />
+              </div>
+
+              {/* Email */}
+              <div>
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
+                  Email Address
+                </label>
+
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  name="email"
+                  className="w-full p-3 border border-slate-300 rounded-lg bg-white text-slate-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
+                  required
+                />
+              </div>
+
+              {/* Photo URL */}
+              <div>
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
+                  Profile Photo URL
+                </label>
+
+                <input
+                  type="url"
+                  placeholder="Enter your photo URL"
+                  name="image"
+                  className="w-full p-3 border border-slate-300 rounded-lg bg-white text-slate-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
+                  required
+                />
+              </div>
+
+              {/* Password */}
+              <div>
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
+                  Password
+                </label>
+
+                <div className="relative">
+                  <input
+                    type={show ? "text" : "password"}
+                    placeholder="Create a password"
+                    name="password"
+                    minLength={6}
+                    className="w-full p-3 pr-12 border border-slate-300 rounded-lg bg-white text-slate-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() => setShow(!show)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-blue-700"
+                    aria-label={show ? "Hide password" : "Show password"}
+                  >
+                    {show ? <FaEyeSlash /> : <FaEye />}
+                  </button>
+                </div>
+
+                <p className="text-xs text-slate-500 mt-2">
+                  Password must contain at least 6 characters.
+                </p>
+              </div>
+
+              {/* Create Account Button */}
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-blue-700 hover:bg-blue-800 disabled:bg-blue-400 text-white font-bold py-3 rounded-lg transition duration-300"
+              >
+                {loading ? "Creating Account..." : "Create Account"}
+              </button>
+            </form>
+
+            {/* Login Link */}
+            <div className="text-center mt-7">
+              <p className="text-sm text-slate-600">
+                Already have an account?
+                <Link
+                  to="/login"
+                  className="text-blue-700 font-bold ml-1 hover:underline"
+                >
+                  Login
+                </Link>
+              </p>
+            </div>
+          </div>
         </div>
-    );
+
+        {/* Footer */}
+        <p className="text-center text-xs text-slate-500 mt-5">
+          Create your account and explore your next destination.
+        </p>
+      </div>
+    </div>
+  );
 };
 
 export default Register;

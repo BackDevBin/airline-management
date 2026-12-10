@@ -70,8 +70,8 @@ const Slide = () => {
           </p>
 
           <button
-            className="border border-white px-8 py-3 uppercase text-sm
-            hover:bg-white hover:text-blue-950
+            className="border border-blue-900 px-8 py-3 uppercase text-sm
+            hover:bg-blue-950 hover:text-orange-500
             transition-all duration-300"
           >
             {slides[current].button}

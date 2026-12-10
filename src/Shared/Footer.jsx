@@ -87,7 +87,7 @@ const Footer = () => {
                 className="input input-bordered w-full pr-24"
               />
 
-              <button className="btn btn-outline btn-secondary absolute top-0 right-0 rounded-l-none">
+              <button className="btn btn-outline bg-blue-950 hover:bg-blue-800 hover:text-orange-500 absolute top-0 right-0 rounded-l-none">
                 Subscribe
               </button>
             </div>

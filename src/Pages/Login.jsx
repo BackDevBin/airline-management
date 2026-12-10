@@ -1,115 +1,202 @@
-import React, { useContext, useState } from 'react';
-import { FaEye, FaEyeSlash, FaGoogle } from 'react-icons/fa';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import Swal from 'sweetalert2';
-//import { useForm } from 'react-hook-form';
-import { AuthContext } from '../Provider/AuthProvider';
+import React, { useContext, useState } from "react";
+import { FaEye, FaEyeSlash, FaGoogle } from "react-icons/fa";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import Swal from "sweetalert2";
+import { AuthContext } from "../Provider/AuthProvider";
 
 const Login = () => {
+  const [show, setShow] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
 
-    const [show, setShow] = useState(false);
-    
+  const { GoogleLogin, createLogin } = useContext(AuthContext);
 
-    const {GoogleLogin,createLogin} = useContext(AuthContext);
+  const navigate = useNavigate();
+  const location = useLocation();
 
+  const from = location.state?.from?.pathname || "/";
 
-    const navigate = useNavigate();
+  // Email & Password Login
+  const handleLogin = async (event) => {
+    event.preventDefault();
 
-    let location = useLocation();
+    const form = event.target;
+    const email = form.email.value;
+    const pass = form.password.value;
 
-    const from = location.state?.from?.pathname || '/';
+    try {
+      setLoading(true);
 
-   // useTitle("Login");
+      await createLogin(email, pass);
 
-    const handleLogin =(event) =>{
-        event.preventDefault();
+      await Swal.fire({
+        title: "Login Successful!",
+        text: "Welcome back to your account.",
+        icon: "success",
+        confirmButtonText: "Continue",
+        confirmButtonColor: "#2563eb",
+      });
 
-        const form = event.target;
-        const email = form.email.value;
-        const pass = form.password.value;
-
-        
-
-        createLogin(email, pass)
-        .then(result =>{
-            const logUser = result.user;
-            form.reset();
-            navigate(from);
-
-            Swal.fire({
-                title: 'Login successful !!!',
-                text: 'Do you want to continue',
-                icon: 'success',
-                confirmButtonText: 'Continue'
-              })
-        })
-        .catch(error =>{
-            Swal.fire({
-                title: 'Opps !!! Login Unsuccessful',
-                text: `${error.message}`,
-                icon: 'error',
-                confirmButtonText: 'Continue'
-              })
-        })
-        
+      form.reset();
+      navigate(from, { replace: true });
+    } catch (error) {
+      Swal.fire({
+        title: "Login Unsuccessful!",
+        text: error.message,
+        icon: "error",
+        confirmButtonText: "Try Again",
+        confirmButtonColor: "#dc2626",
+      });
+    } finally {
+      setLoading(false);
     }
+  };
 
-    const loginGoogle = () =>{
-        
-        GoogleLogin()
-        .then(result =>{
-            const logUser = result.user;
-            navigate(from);
+  // Google Login
+  const loginGoogle = async () => {
+    try {
+      setGoogleLoading(true);
 
-            Swal.fire({
-                title: 'Login successful !!!',
-                text: 'Do you want to continue',
-                icon: 'success',
-                confirmButtonText: 'Continue'
-              })
-        })
-        .catch(error =>{
-            
-            Swal.fire({
-                title: 'Opps !!! Login Unsuccessful',
-                text: `${error.message}`,
-                icon: 'error',
-                confirmButtonText: 'Continue'
-              })
-            
-        })
+      await GoogleLogin();
+
+      await Swal.fire({
+        title: "Login Successful!",
+        text: "Welcome back to your account.",
+        icon: "success",
+        confirmButtonText: "Continue",
+        confirmButtonColor: "#2563eb",
+      });
+
+      navigate(from, { replace: true });
+    } catch (error) {
+      Swal.fire({
+        title: "Google Login Failed!",
+        text: error.message,
+        icon: "error",
+        confirmButtonText: "Try Again",
+      });
+    } finally {
+      setGoogleLoading(false);
     }
+  };
 
+  return (
+    <div className="min-h-screen bg-slate-100 flex items-center justify-center px-4 py-10 sm:px-6 pt-28 sm:pt-8">
+      <div className="w-full max-w-md">
+        {/* Login Card */}
+        <div className="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+          {/* Header */}
+          <div className="bg-slate-800 px-6 py-8 text-center">
+            <div className="bg-blue-500/20 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+              <span className="text-3xl">✈️</span>
+            </div>
 
-    return (
-        <div className='w-full'>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white">
+              Welcome Back!
+            </h2>
 
-        <div className='mx-auto my-8 py-10 px-9 w-80 text-center space-y-5 border-2 rounded-lg border-slate-400 '>
-            <h3 className='text-xl text-sky-900'>Sign In</h3>
-            <form onSubmit={handleLogin} className='space-y-5'>
-                <input type="email" placeholder="Email" name='email' className="input input-bordered input-primary bg-slate-200 block w-full max-w-xs " required />
-                <div>
-                    <input type={show ? "text" : "password"} placeholder="Password" name='password' className="input input-bordered input-primary bg-slate-200 block w-full max-w-xs" required />
-                    <p onClick={() => setShow(!show)} className='text-start text-sm text-sky-900'><small>
-                        {
-                            show ? <span className="link link-hover">Hide Password</span> : <span className="link link-hover">Show Password</span>
-                        }
-                    </small></p>
+            <p className="text-slate-300 text-sm mt-2">
+              Login to continue your flight journey.
+            </p>
+          </div>
 
+          {/* Form */}
+          <div className="p-6 sm:p-8">
+            <form onSubmit={handleLogin} className="space-y-5">
+              {/* Email */}
+              <div>
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
+                  Email Address
+                </label>
+
+                <input
+                  type="email"
+                  placeholder="Enter your email"
+                  name="email"
+                  className="w-full p-3 border border-slate-300 rounded-lg bg-white text-slate-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
+                  required
+                />
+              </div>
+
+              {/* Password */}
+              <div>
+                <label className="block text-sm font-semibold text-slate-700 mb-2">
+                  Password
+                </label>
+
+                <div className="relative">
+                  <input
+                    type={show ? "text" : "password"}
+                    placeholder="Enter your password"
+                    name="password"
+                    className="w-full p-3 pr-12 border border-slate-300 rounded-lg bg-white text-slate-800 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    onClick={() => setShow(!show)}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-blue-700"
+                    aria-label={show ? "Hide password" : "Show password"}
+                  >
+                    {show ? <FaEyeSlash /> : <FaEye />}
+                  </button>
                 </div>
-                <div className='flex mx-auto space-x-3 w-60'>
-                    <input className="btn btn-outline btn-primary bg-slate-200 normal-case" type="submit" value="Login" />
-                    <h3 className='p-3 text-sky-900'>Or</h3>
-                    <button onClick={loginGoogle} type='button' className="btn btn-outline btn-primary bg-slate-200 normal-case"><FaGoogle></FaGoogle> Google</button>
-                </div>
-                <div className='text-sm text-sky-900'>
-                    <span>New Customer?</span>
-                    <span className="underline hover:text-black"> <Link to='/register'>Create Account</Link></span>
-                </div>
+              </div>
+
+              {/* Login Button */}
+              <button
+                type="submit"
+                disabled={loading || googleLoading}
+                className="w-full bg-blue-700 hover:bg-blue-800 disabled:bg-blue-400 text-white font-bold py-3 rounded-lg transition duration-300"
+              >
+                {loading ? "Logging in..." : "Login"}
+              </button>
             </form>
+
+            {/* Divider */}
+            <div className="flex items-center gap-4 my-6">
+              <div className="flex-1 border-t border-slate-200"></div>
+
+              <span className="text-sm text-slate-500 font-medium">OR</span>
+
+              <div className="flex-1 border-t border-slate-200"></div>
+            </div>
+
+            {/* Google Login */}
+            <button
+              onClick={loginGoogle}
+              type="button"
+              disabled={loading || googleLoading}
+              className="w-full flex items-center justify-center gap-3 border border-slate-300 hover:bg-slate-50 disabled:opacity-50 text-slate-700 font-semibold py-3 rounded-lg transition duration-300"
+            >
+              <FaGoogle className="text-red-500" />
+
+              {googleLoading ? "Please wait..." : "Continue with Google"}
+            </button>
+
+            {/* Register Link */}
+            <div className="text-center mt-7">
+              <p className="text-sm text-slate-600">
+                New Customer?
+                <Link
+                  to="/register"
+                  className="text-blue-700 font-bold ml-1 hover:underline"
+                >
+                  Create Account
+                </Link>
+              </p>
+            </div>
+          </div>
         </div>
+
+        {/* Footer */}
+        <p className="text-center text-xs text-slate-500 mt-5">
+          Your journey starts here. Book your flight with confidence.
+        </p>
+      </div>
     </div>
-    );
+  );
 };
 
 export default Login;

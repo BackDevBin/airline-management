@@ -63,7 +63,7 @@ const FlyFrom = () => {
   const mobileTabs = tabName.filter((tab) => tab !== activeTab);
 
   return (
-    <div className="relative z-20 -mt-20 md:-mt-28 md:px-10 lg:px-36 px-2 pb-10">
+    <div className="relative z-20 -mt-20 md:-mt-28 md:px-10 lg:px-52 px-2 pb-10">
       {/* MAIN BOOKING CARD */}
       <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-100">
         {/* DESKTOP NAVIGATION */}
@@ -165,7 +165,7 @@ const FlyFrom = () => {
                           name="des"
                           placeholder="Arrival city"
                           required
-                          className="w-full bg-transparent text-sm outline-none placeholder:text-slate-500 text-slate-800"
+                          className="w-full bg-transparent text-sm outline-none pl-2 placeholder:text-slate-500 text-slate-800"
                         />
                       </div>
                     </div>
@@ -234,20 +234,6 @@ const FlyFrom = () => {
                     </div>
                   </div>
 
-                  {/* EXPRESS BOOKING */}
-                  <div className="mt-5">
-                    <label className="flex items-center gap-2 text-sm text-slate-600 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        className="w-5 h-5 accent-blue-600"
-                      />
-                      Try our new booking experience
-                      <span className="bg-orange-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                        BETA
-                      </span>
-                    </label>
-                  </div>
-
                   {/* SEARCH BUTTON */}
                   <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-5 mt-8">
                     <div className="text-sm">
@@ -262,7 +248,7 @@ const FlyFrom = () => {
 
                     <button
                       type="submit"
-                      className={`${primaryButton} w-full sm:w-auto sm:min-w-[180px] rounded-md`}
+                      className={`${primaryButton} w-full sm:w-auto sm:min-w-[180px] rounded-md hover:text-orange-500`}
                     >
                       SEARCH
                     </button>
@@ -440,11 +426,11 @@ const FlyFrom = () => {
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   {statusSearchType === "route" ? (
-                    <div className="flex items-center border border-slate-200 rounded-md">
+                    <div className="flex items-center border border-slate-200 rounded-md bg-white">
                       <input
                         type="text"
                         placeholder="FROM"
-                        className="w-1/2 min-w-0 p-3 text-sm outline-none"
+                        className="w-1/2 min-w-0 p-3 text-sm outline-none bg-white text-black placeholder:text-gray-500"
                       />
 
                       <CgAirplane className="text-xl text-blue-950 shrink-0" />
@@ -452,7 +438,7 @@ const FlyFrom = () => {
                       <input
                         type="text"
                         placeholder="TO"
-                        className="w-1/2 min-w-0 p-3 text-sm outline-none"
+                        className="w-1/2 min-w-0 p-3 text-sm outline-none bg-white text-black placeholder:text-gray-500"
                       />
                     </div>
                   ) : (
@@ -525,20 +511,63 @@ const FlyFrom = () => {
       </div>
 
       {/* SEARCH RESULTS */}
-      <div>
+
+      <div className="w-full">
+        {/* Search Result Header */}
         {hideTitle && (
-          <div className="py-10">
-            <h3 className="text-2xl text-blue-950 font-semibold border-l-4 border-orange-400 px-3">
-              Searching Result
-            </h3>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-6">
+            <div>
+              <h3 className="text-2xl text-blue-950 font-bold border-l-4 border-orange-400 px-3">
+                Available Tickets
+              </h3>
+
+              <p className="text-sm text-slate-500 mt-2 px-3">
+                Find your perfect flight and book your ticket.
+              </p>
+            </div>
+
+            <div className="bg-blue-50 border border-blue-100 rounded-lg px-4 py-3 w-fit">
+              <p className="text-sm text-slate-500 font-medium">
+                Total Available Tickets
+              </p>
+
+              <p className="text-2xl font-bold text-blue-700">
+                {searchData.length}
+              </p>
+            </div>
           </div>
         )}
 
-        <div className="space-y-4">
-          {searchData.map((item) => (
-            <FlightShedule key={item._id} item={item} />
-          ))}
-        </div>
+        {/* Available Tickets */}
+        {searchData.length > 0 ? (
+          <div className="space-y-4">
+            {searchData.map((item) => (
+              <FlightShedule key={item._id} item={item} />
+            ))}
+          </div>
+        ) : (
+          /* Empty State */
+          <div className="bg-white border border-slate-200 rounded-xl shadow-sm py-12 px-5 text-center">
+            <div className="bg-blue-50 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5">
+              <span className="text-4xl">✈️</span>
+            </div>
+
+            <h3 className="text-xl sm:text-2xl font-bold text-slate-800">
+              No Flights Available!
+            </h3>
+
+            <p className="text-slate-500 text-sm sm:text-base mt-3 max-w-md mx-auto">
+              Sorry, we couldn't find any flights matching your search. Please
+              try another destination or select a different date.
+            </p>
+
+            <div className="mt-6">
+              <span className="inline-block bg-orange-50 text-orange-600 border border-orange-100 px-4 py-2 rounded-lg text-sm font-semibold">
+                0 Tickets Found
+              </span>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
