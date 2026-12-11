@@ -61,7 +61,7 @@ const AdminDash = () => {
   return (
     <div className="min-h-screen bg-slate-100">
       {/* Dashboard Header */}
-      <div className="max-w-7xl mx-auto bg-gradient-to-r from-blue-50 via-white to-indigo-50 border border-blue-100">
+      <div className="max-w-7xl mx-auto bg-gradient-to-r from-blue-50 via-white to-indigo-50 border border-blue-100 pb-20">
         {/* Dashboard Header */}
 
         <div className=" p-5 md:p-7 shadow-sm ">
@@ -183,7 +183,7 @@ const AdminDash = () => {
                 className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition duration-300"
               >
                 {/* Flight Card Header */}
-                <div className="bg-slate-800 p-4 text-white flex justify-between items-center">
+                <div className="bg-gradient-to-r from-blue-700 to-blue-500 p-4 text-white flex justify-between items-center">
                   <div>
                     <p className="text-xs text-slate-300 uppercase tracking-wider">
                       Flight Route
@@ -194,7 +194,7 @@ const AdminDash = () => {
                     </h3>
                   </div>
 
-                  <span className="bg-orange-500/20 text-orange-300 border border-orange-400/30 rounded-lg px-3 py-2 text-xs font-semibold">
+                  <span className="bg-white/20 border border-orange-400/30 rounded-lg px-3 py-2 text-xs font-semibold">
                     {item.flight_class_type}
                   </span>
                 </div>
@@ -280,14 +280,14 @@ const AdminDash = () => {
                     <div className="flex gap-2 w-full sm:w-auto">
                       <Link
                         to={`/flight-update/${item._id}`}
-                        className="flex-1 sm:flex-none text-center bg-slate-800 text-white px-5 py-3 rounded-lg text-sm font-semibold hover:bg-blue-700 transition"
+                        className="flex-1 sm:flex-none text-center bg-green-600 hover:bg-green-800 text-white px-5 py-3 rounded-lg text-sm font-semibold transition"
                       >
                         Update Flight
                       </Link>
 
                       <button
                         onClick={() => handleDeleteBtn(item._id)}
-                        className="flex-1 sm:flex-none bg-orange-50 text-orange-600 border border-orange-200 px-5 py-3 rounded-lg text-sm font-semibold hover:bg-orange-600 hover:text-white transition"
+                        className="flex-1 sm:flex-none bg-red-50 border border-red-200 hover:bg-red-600 hover:text-white text-red-600 px-5 py-3 rounded-lg text-sm font-semibold transition"
                       >
                         Delete
                       </button>

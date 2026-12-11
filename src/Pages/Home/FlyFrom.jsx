@@ -20,6 +20,24 @@ const FlyFrom = () => {
 
   const [hasSearched, setHasSearched] = useState(false);
 
+  const [arrival, setArrival] = useState("");
+  const [showSuggestions, setShowSuggestions] = useState(false);
+
+  const cities = [
+    "London",
+    "Switzerland",
+    "Australia",
+    "Paris",
+    "Germany",
+    "Bangkok",
+    "Bhangkok",
+    "USA",
+  ];
+
+  const filteredCities = cities.filter((city) =>
+    city.toLowerCase().includes(arrival.toLowerCase()),
+  );
+
   const tabName = [
     "BOOK TRIP",
     "MANAGE BOOKING",
@@ -66,11 +84,11 @@ const FlyFrom = () => {
   const mobileTabs = tabName.filter((tab) => tab !== activeTab);
 
   return (
-    <div className="relative z-20 -mt-20 md:-mt-28 md:px-10 lg:px-52 px-2 pb-10">
+    <div className="relative z-20 -mt-20 md:-mt-28 pb-10 w-full max-w-7xl mx-auto px-4">
       {/* MAIN BOOKING CARD */}
-      <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-slate-100">
+      <div className="bg-white rounded-2xl shadow-lg  border border-slate-100">
         {/* DESKTOP NAVIGATION */}
-        <div className="hidden md:flex items-center bg-black text-white">
+        <div className="hidden md:flex items-center bg-black text-white rounded-t-2xl overflow-hidden">
           {tabName.map((tab) => (
             <button
               key={tab}
@@ -162,14 +180,45 @@ const FlyFrom = () => {
                         <FaExchangeAlt />
                       </div>
 
-                      <div className="w-1/2 border border-slate-200 rounded-r-md p-3 min-h-[64px]">
+                      <div className="relative w-1/2 border border-slate-200 rounded-r-md p-3 min-h-[64px]">
                         <input
                           type="text"
                           name="des"
+                          value={arrival}
+                          onChange={(e) => setArrival(e.target.value)}
+                          onFocus={() => setShowSuggestions(true)}
                           placeholder="Arrival city"
                           required
                           className="w-full bg-transparent text-sm outline-none pl-2 placeholder:text-slate-500 text-slate-800"
                         />
+
+                        {showSuggestions && (
+                          <div className="absolute top-full left-0 mt-2 w-full bg-white shadow-lg rounded-md border border-slate-200 z-50 max-h-52 overflow-y-auto">
+                            <p className="text-xs text-slate-400 p-3">
+                              Suggested Cities
+                            </p>
+
+                            {filteredCities.length > 0 ? (
+                              filteredCities.map((city) => (
+                                <button
+                                  key={city}
+                                  type="button"
+                                  onClick={() => {
+                                    setArrival(city);
+                                    setShowSuggestions(false);
+                                  }}
+                                  className="block w-full text-left px-3 py-2 text-sm hover:bg-slate-100 text-slate-700"
+                                >
+                                  {city}
+                                </button>
+                              ))
+                            ) : (
+                              <p className="text-sm text-slate-400 px-3 py-2">
+                                No city found
+                              </p>
+                            )}
+                          </div>
+                        )}
                       </div>
                     </div>
 

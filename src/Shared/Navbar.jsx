@@ -11,7 +11,6 @@ const Navbar = () => {
     { name: "PLAN TRAVEL", link: "/" },
     { name: "FLYING WITH US", link: "/" },
     { name: "TRAVEL INFO", link: "/" },
-    { name: "WORLD CLASS", link: "/" },
   ];
 
   const handleLogOut = () => {
@@ -27,7 +26,8 @@ const Navbar = () => {
 
   return (
     <nav className="bg-blue-950 shadow-md w-full fixed top-0 left-0 z-50 md:static">
-      <div className="md:flex justify-between items-center text-sm py-4 px-6 md:px-36">
+      <div className="md:flex justify-between items-center text-sm py-2 w-full max-w-7xl mx-auto px-6">
+        {/* px-6 md:px-36 */}
         {/* Logo */}
         <div className="font-bold text-lg relative z-50">
           <Link to="/" onClick={closeMenu}>

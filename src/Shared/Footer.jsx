@@ -8,8 +8,9 @@ import { FaInbox, FaLocationArrow, FaPhone } from "react-icons/fa";
 
 const Footer = () => {
   return (
-    <div className="bg-blue-950 px-5 sm:px-8 md:px-36">
-      <footer className="footer flex flex-col md:flex-row justify-between gap-8 md:gap-0 py-10 text-base-content">
+    // px-5 sm:px-8 md:px-36
+    <div className="bg-blue-950  px-4">
+      <footer className="footer flex flex-col md:flex-row justify-between gap-8 md:gap-0 py-10 text-base-content w-full max-w-7xl mx-auto ">
         {/* Logo */}
         <div className="w-full md:w-auto">
           <div className="font-bold text-lg w-full">
@@ -51,7 +52,7 @@ const Footer = () => {
       </footer>
 
       {/* Social & Newsletter */}
-      <div className="flex flex-col md:flex-row justify-between gap-6 md:gap-0">
+      <div className="flex flex-col md:flex-row justify-between gap-6 md:gap-0 w-full max-w-7xl mx-auto">
         {/* Social */}
         <div className="w-full md:w-auto">
           <span className="footer-title">Connect with us</span>

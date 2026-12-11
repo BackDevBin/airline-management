@@ -78,7 +78,7 @@ const AdminTicket = () => {
 
   return (
     <div className="min-h-screen bg-slate-100 ">
-      <div className="max-w-7xl mx-auto bg-gradient-to-r from-blue-50 via-white to-indigo-50 border border-blue-100">
+      <div className="max-w-7xl mx-auto bg-gradient-to-r from-blue-50 via-white to-indigo-50 border border-blue-100 pb-16">
         {/* Dashboard Header */}
         <div className=" p-5 md:p-7 shadow-sm ">
           <div className="flex flex-col sm:flex-row justify-between items-center gap-5">
@@ -192,7 +192,7 @@ const AdminTicket = () => {
                 className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition duration-300"
               >
                 {/* Ticket Header */}
-                <div className="bg-gradient-to-r from-blue-700 to-blue-500 px-5 py-4 text-white">
+                <div className="bg-slate-800 px-5 py-4 text-white">
                   <div className="flex justify-between items-center gap-3">
                     <div>
                       <p className="text-xs text-blue-100 uppercase tracking-wider">
@@ -204,7 +204,7 @@ const AdminTicket = () => {
                       </h3>
                     </div>
 
-                    <div className="bg-white/20 rounded-lg px-3 py-2 text-xs font-semibold">
+                    <div className="bg-orange-500/20 text-orange-300 rounded-lg px-3 py-2 text-xs font-semibold">
                       #{toy._id.slice(-6).toUpperCase()}
                     </div>
                   </div>

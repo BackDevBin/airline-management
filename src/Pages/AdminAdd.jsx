@@ -71,7 +71,7 @@ const AdminAdd = () => {
 
   return (
     <div className="min-h-screen bg-slate-100">
-      <div className="max-w-7xl mx-auto bg-gradient-to-r from-blue-50 via-white to-indigo-50 border border-blue-100 ">
+      <div className="max-w-7xl mx-auto bg-gradient-to-r from-blue-50 via-white to-indigo-50 border border-blue-100 pb-20">
         {/* Header */}
 
         <div className=" p-5 md:p-7 shadow-sm ">

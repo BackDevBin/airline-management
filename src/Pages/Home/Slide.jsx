@@ -59,9 +59,9 @@ const Slide = () => {
       <div className="absolute inset-0 bg-black/40 z-10"></div>
 
       {/* Slide Content */}
-      <div className="relative z-20 h-full flex items-center px-8 md:px-36">
+      <div className="relative z-20 h-full flex items-center w-full max-w-7xl mx-auto px-6">
         <div key={current} className="text-white max-w-xl animate-fadeIn">
-          <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">
+          <h1 className="text-2xl md:text-5xl font-bold mb-6 leading-tight">
             {slides[current].title}
           </h1>
 

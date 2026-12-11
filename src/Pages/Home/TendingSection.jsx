@@ -12,7 +12,7 @@ const TendingSection = () => {
   }, []);
 
   return (
-    <div className="w-full  mx-auto px-4 sm:px-6 md:px-10 lg:px-16 xl:px-36 py-14">
+    <div className="w-full  mx-auto px-4 py-14 max-w-7xl mx-auto">
       <div className="pb-8">
         <h3 className="text-xl sm:text-2xl text-blue-950 font-semibold border-s-4 border-orange-400 px-3">
           Trending in Dhaka
