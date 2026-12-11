@@ -77,60 +77,78 @@ const AdminTicket = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 px-4 py-8 md:px-8 lg:px-12 pt-28 sm:pt-8">
-      <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen bg-slate-100 ">
+      <div className="max-w-7xl mx-auto bg-gradient-to-r from-blue-50 via-white to-indigo-50 border border-blue-100">
         {/* Dashboard Header */}
-        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-8">
-          <div>
-            <p className="text-sm font-semibold text-blue-600 uppercase tracking-wider">
-              Management System
-            </p>
+        <div className=" p-5 md:p-7 shadow-sm ">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-5">
+            {/* Left Side */}
+            <div className="text-center sm:text-left">
+              <div className="flex justify-center sm:justify-start mb-2">
+                <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                  ✈ Management System
+                </span>
+              </div>
 
-            <h1 className="text-2xl md:text-3xl font-bold text-slate-800 mt-1">
-              Admin Dashboard
-            </h1>
+              <h1 className="text-2xl md:text-3xl font-extrabold text-slate-800">
+                Admin Dashboard
+              </h1>
 
-            <p className="text-slate-500 mt-1">
-              Manage customer bookings and ticket requests.
-            </p>
-          </div>
+              <p className="text-slate-500 mt-2 text-sm md:text-base">
+                Manage your flights and bookings easily.
+              </p>
+            </div>
 
-          <div className="bg-white px-5 py-3 rounded-xl border border-slate-200 shadow-sm">
-            <p className="text-sm text-slate-500">Total Tickets</p>
+            {/* Right Side */}
 
-            <h2 className="text-2xl font-bold text-blue-600">
-              {userOwnToys.length}
-            </h2>
+            <div className="flex flex-col items-center gap-2 bg-white border border-blue-100 rounded-xl ">
+              <Link
+                to="/"
+                className="flex-1 sm:flex-none text-center w-full bg-blue-600 hover:bg-blue-700 text-white px-4 sm:px-5 py-3 rounded-xl font-semibold text-xs sm:text-sm shadow-md shadow-blue-200 transition duration-300"
+              >
+                🏠 Back to Home
+              </Link>
+
+              <div className="flex-1 sm:flex-none text-center  px-4 sm:px-5 py-2 shadow-sm">
+                <p className="text-xs text-slate-500 font-medium">
+                  Available tickets
+                </p>
+
+                <h2 className="text-2xl font-extrabold text-blue-600 mt-1">
+                  {userOwnToys.length}
+                </h2>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Navigation */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-8">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="bg-gradient-to-r from-blue-50 via-white to-indigo-50 border-b-2 border-blue-200 shadow-sm mb-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4">
             <Link
               to="/admin"
-              className="bg-slate-100 text-slate-700 rounded-xl py-3 px-2 text-center font-semibold text-sm hover:bg-blue-100 hover:text-blue-700 transition"
+              className="bg-blue-100 text-slate-700 py-3 px-2 text-center font-semibold text-sm hover:bg-blue-200 hover:text-blue-700 transition"
             >
               ✈ SHOW FLIGHT
             </Link>
 
             <Link
               to="/add"
-              className="bg-slate-100 text-slate-700 rounded-xl py-3 px-2 text-center font-semibold text-sm hover:bg-blue-100 hover:text-blue-700 transition"
+              className="bg-blue-100 text-slate-700  py-3 px-2 text-center font-semibold text-sm hover:bg-blue-200 hover:text-blue-700 transition"
             >
               + ADD FLIGHT
             </Link>
 
             <Link
               to="/ticket"
-              className="bg-blue-600 text-white rounded-xl py-3 px-2 text-center font-semibold text-sm hover:bg-blue-700 transition"
+              className="bg-blue-600 text-white py-3 px-2 text-center font-semibold text-sm hover:bg-blue-700 transition"
             >
               🎫 SHOW TICKET
             </Link>
 
             <Link
               to="/customer"
-              className="bg-slate-100 text-slate-700 rounded-xl py-3 px-2 text-center font-semibold text-sm hover:bg-blue-100 hover:text-blue-700 transition"
+              className="bg-blue-100 text-slate-700 py-3 px-2 text-center font-semibold text-sm hover:bg-blue-200 hover:text-blue-700 transition"
             >
               👥 CUSTOMER
             </Link>
@@ -138,7 +156,7 @@ const AdminTicket = () => {
         </div>
 
         {/* Ticket Section */}
-        <div className="mb-6">
+        <div className="mb-6 px-5">
           <h2 className="text-xl font-bold text-slate-800">Booking Requests</h2>
 
           <p className="text-sm text-slate-500 mt-1">
@@ -167,7 +185,7 @@ const AdminTicket = () => {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 p-5">
             {userOwnToys.map((toy) => (
               <div
                 key={toy._id}

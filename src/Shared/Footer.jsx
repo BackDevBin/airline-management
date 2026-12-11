@@ -98,7 +98,7 @@ const Footer = () => {
       {/* Copyright */}
       <div className="text-center border-t border-white/10 p-5">
         <p className="text-xs sm:text-sm text-slate-400">
-          ©2023 Tishan Sarker. All rights reserved.
+          ©2026 Tishan Sarker. All rights reserved.
         </p>
       </div>
     </div>

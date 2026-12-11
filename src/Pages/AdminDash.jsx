@@ -59,57 +59,79 @@ const AdminDash = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 px-4 py-8 md:px-8 lg:px-12 pt-28 sm:pt-8">
+    <div className="min-h-screen bg-slate-100">
       {/* Dashboard Header */}
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
-          <div>
-            <p className="text-blue-600 font-semibold text-sm uppercase tracking-wider">
-              Management System
-            </p>
-            <h1 className="text-2xl md:text-3xl font-bold text-slate-800 mt-1">
-              Admin Dashboard
-            </h1>
-            <p className="text-slate-500 mt-1">
-              Manage your flights and bookings easily.
-            </p>
-          </div>
+      <div className="max-w-7xl mx-auto bg-gradient-to-r from-blue-50 via-white to-indigo-50 border border-blue-100">
+        {/* Dashboard Header */}
 
-          <div className="bg-white shadow-sm rounded-xl px-5 py-3 border border-slate-200">
-            <p className="text-sm text-slate-500">Available Flights</p>
-            <h2 className="text-2xl font-bold text-blue-600">
-              {userOwnFlight.length}
-            </h2>
+        <div className=" p-5 md:p-7 shadow-sm ">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-5">
+            {/* Left Side */}
+            <div className="text-center sm:text-left">
+              <div className="flex justify-center sm:justify-start mb-2">
+                <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                  ✈ Management System
+                </span>
+              </div>
+
+              <h1 className="text-2xl md:text-3xl font-extrabold text-slate-800">
+                Admin Dashboard
+              </h1>
+
+              <p className="text-slate-500 mt-2 text-sm md:text-base">
+                Manage your flights and bookings easily.
+              </p>
+            </div>
+
+            {/* Right Side */}
+            <div className="flex flex-col items-center gap-2 bg-white border border-blue-100 rounded-xl ">
+              <Link
+                to="/"
+                className="flex-1 sm:flex-none text-center w-full bg-blue-600 hover:bg-blue-700 text-white px-4 sm:px-5 py-3 rounded-xl font-semibold text-xs sm:text-sm shadow-md shadow-blue-200 transition duration-300"
+              >
+                🏠 Back to Home
+              </Link>
+
+              <div className="flex-1 sm:flex-none text-center  px-4 sm:px-5 py-2 shadow-sm">
+                <p className="text-xs text-slate-500 font-medium">
+                  Available Flights
+                </p>
+
+                <h2 className="text-2xl font-extrabold text-blue-600 mt-1">
+                  {userOwnFlight.length}
+                </h2>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Dashboard Navigation */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-8">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="bg-gradient-to-r from-blue-50 via-white to-indigo-50 border-b-2 border-blue-200 shadow-sm mb-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4">
             <Link
               to="/admin"
-              className="bg-blue-600 text-white rounded-xl py-3 px-2 text-center font-semibold text-sm hover:bg-blue-700 transition"
+              className="bg-blue-600 text-white  py-3 px-2 text-center font-semibold text-sm hover:bg-blue-700 transition"
             >
               ✈ SHOW FLIGHT
             </Link>
 
             <Link
               to="/add"
-              className="bg-slate-100 text-slate-700 rounded-xl py-3 px-2 text-center font-semibold text-sm hover:bg-blue-100 hover:text-blue-700 transition"
+              className="bg-blue-100 text-slate-700 py-3 px-2 text-center font-semibold text-sm hover:bg-blue-200 hover:text-blue-700 transition"
             >
               + ADD FLIGHT
             </Link>
 
             <Link
               to="/ticket"
-              className="bg-slate-100 text-slate-700 rounded-xl py-3 px-2 text-center font-semibold text-sm hover:bg-blue-100 hover:text-blue-700 transition"
+              className="bg-blue-100 text-slate-700 py-3 px-2 text-center font-semibold text-sm hover:bg-blue-200 hover:text-blue-700 transition"
             >
               🎫 SHOW TICKET
             </Link>
 
             <Link
               to="/customer"
-              className="bg-slate-100 text-slate-700 rounded-xl py-3 px-2 text-center font-semibold text-sm hover:bg-blue-100 hover:text-blue-700 transition"
+              className="bg-blue-100 text-slate-700 py-3 px-2 text-center font-semibold text-sm hover:bg-blue-200 hover:text-blue-700 transition"
             >
               👥 CUSTOMER
             </Link>
@@ -117,11 +139,12 @@ const AdminDash = () => {
         </div>
 
         {/* Flight Section */}
-        <div className="mb-5 flex justify-between items-center">
+        <div className="mb-5 px-5 flex justify-between items-center">
           <div>
             <h2 className="text-xl font-bold text-slate-800">
               Available Flights
             </h2>
+
             <p className="text-sm text-slate-500">
               View and manage all available flights.
             </p>
@@ -136,12 +159,15 @@ const AdminDash = () => {
         ) : userOwnFlight.length === 0 ? (
           <div className="bg-white rounded-2xl border border-slate-200 text-center py-16 px-4">
             <div className="text-5xl mb-4">✈️</div>
+
             <h3 className="text-xl font-bold text-slate-700">
               No Flights Available
             </h3>
+
             <p className="text-slate-500 mt-2 mb-5">
               Add a new flight to get started.
             </p>
+
             <Link
               to="/add"
               className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
@@ -150,24 +176,25 @@ const AdminDash = () => {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 px-5">
             {userOwnFlight.map((item) => (
               <div
                 key={item._id}
                 className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-lg transition duration-300"
               >
                 {/* Flight Card Header */}
-                <div className="bg-gradient-to-r from-blue-700 to-blue-500 p-4 text-white flex justify-between items-center">
+                <div className="bg-slate-800 p-4 text-white flex justify-between items-center">
                   <div>
-                    <p className="text-xs text-blue-100 uppercase tracking-wider">
+                    <p className="text-xs text-slate-300 uppercase tracking-wider">
                       Flight Route
                     </p>
+
                     <h3 className="text-lg font-bold mt-1">
                       {item.from_location} → {item.to_location}
                     </h3>
                   </div>
 
-                  <span className="bg-white/20 rounded-lg px-3 py-2 text-xs font-semibold">
+                  <span className="bg-orange-500/20 text-orange-300 border border-orange-400/30 rounded-lg px-3 py-2 text-xs font-semibold">
                     {item.flight_class_type}
                   </span>
                 </div>
@@ -180,12 +207,15 @@ const AdminDash = () => {
                       <p className="text-2xl md:text-3xl font-bold text-slate-800">
                         {item.departure_time}
                       </p>
-                      <p className="font-bold text-blue-700 mt-1">
+
+                      <p className="font-bold text-slate-800 mt-1">
                         {item.from_location}
                       </p>
+
                       <p className="text-xs text-slate-500 mt-1">
                         {item.departure_date}
                       </p>
+
                       <p className="text-xs text-slate-500 mt-2">
                         Hazrat Shahjalal
                       </p>
@@ -196,9 +226,11 @@ const AdminDash = () => {
                       <p className="text-xs text-slate-500 mb-2">One Stop</p>
 
                       <div className="flex items-center gap-1">
-                        <div className="h-[2px] bg-blue-500 flex-1"></div>
-                        <span className="text-blue-600 text-xl">✈</span>
-                        <div className="h-[2px] bg-blue-500 flex-1"></div>
+                        <div className="h-[2px] bg-slate-400 flex-1"></div>
+
+                        <span className="text-orange-500 text-xl">✈</span>
+
+                        <div className="h-[2px] bg-slate-400 flex-1"></div>
                       </div>
 
                       <p className="text-xs font-semibold text-slate-600 mt-2">
@@ -211,12 +243,15 @@ const AdminDash = () => {
                       <p className="text-2xl md:text-3xl font-bold text-slate-800">
                         {item.arrival_time}
                       </p>
-                      <p className="font-bold text-blue-700 mt-1">
+
+                      <p className="font-bold text-slate-800 mt-1">
                         {item.to_location}
                       </p>
+
                       <p className="text-xs text-slate-500 mt-1">
                         {item.arrival_date}
                       </p>
+
                       <p className="text-xs text-slate-500 mt-2">
                         {item.airport_name}
                       </p>
@@ -228,29 +263,33 @@ const AdminDash = () => {
 
                   {/* Price & Actions */}
                   <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    {/* Ticket Price */}
                     <div className="text-center sm:text-left">
                       <p className="text-xs text-slate-500 uppercase">
                         Ticket Price
                       </p>
-                      <h3 className="text-2xl font-bold text-blue-700">
-                        ৳ {item.ticket_price}
+
+                      <h3 className="text-2xl font-bold text-orange-600">
+                        ${item.ticket_price}
                       </h3>
+
                       <p className="text-xs text-slate-500">Per Adult</p>
                     </div>
 
+                    {/* Action Buttons */}
                     <div className="flex gap-2 w-full sm:w-auto">
                       <Link
-                        to={`/user/${item._id}`}
-                        className="flex-1 sm:flex-none text-center bg-blue-600 text-white px-5 py-3 rounded-lg text-sm font-semibold hover:bg-blue-700 transition"
+                        to={`/flight-update/${item._id}`}
+                        className="flex-1 sm:flex-none text-center bg-slate-800 text-white px-5 py-3 rounded-lg text-sm font-semibold hover:bg-blue-700 transition"
                       >
-                        VIEW DETAILS
+                        Update Flight
                       </Link>
 
                       <button
                         onClick={() => handleDeleteBtn(item._id)}
-                        className="flex-1 sm:flex-none bg-red-50 text-red-600 border border-red-200 px-5 py-3 rounded-lg text-sm font-semibold hover:bg-red-600 hover:text-white transition"
+                        className="flex-1 sm:flex-none bg-orange-50 text-orange-600 border border-orange-200 px-5 py-3 rounded-lg text-sm font-semibold hover:bg-orange-600 hover:text-white transition"
                       >
-                        REMOVE
+                        Delete
                       </button>
                     </div>
                   </div>

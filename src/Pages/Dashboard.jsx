@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { AuthContext } from "../Provider/AuthProvider";
 import { Link, useLoaderData } from "react-router-dom";
 import Swal from "sweetalert2";
+import { IoChevronBackOutline } from "react-icons/io5";
 
 const Dashboard = () => {
   const toys = useLoaderData() || [];
@@ -81,9 +82,15 @@ const Dashboard = () => {
         <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-7 mb-8">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
             <div>
-              <p className="text-blue-700 font-semibold text-sm uppercase tracking-widest">
+              <Link
+                to="/"
+                className="inline-flex items-center text-blue-700 hover:text-blue-900 font-semibold text-sm uppercase tracking-widest transition"
+              >
+                <span className="text-xl">
+                  <IoChevronBackOutline />
+                </span>
                 User Dashboard
-              </p>
+              </Link>
 
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-800 mt-2">
                 My Bookings

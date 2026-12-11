@@ -18,6 +18,8 @@ const FlyFrom = () => {
   const [bookingType, setBookingType] = useState("reference");
   const [statusSearchType, setStatusSearchType] = useState("route");
 
+  const [hasSearched, setHasSearched] = useState(false);
+
   const tabName = [
     "BOOK TRIP",
     "MANAGE BOOKING",
@@ -32,6 +34,7 @@ const FlyFrom = () => {
 
   // Search Flights
   const SearchBtn = (event) => {
+    setHasSearched(true);
     event.preventDefault();
 
     const form = event.target;
@@ -514,7 +517,7 @@ const FlyFrom = () => {
 
       <div className="w-full">
         {/* Search Result Header */}
-        {hideTitle && (
+        {hideTitle && hasSearched && (
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-6">
             <div>
               <h3 className="text-2xl text-blue-950 font-bold border-l-4 border-orange-400 px-3">
@@ -545,7 +548,7 @@ const FlyFrom = () => {
               <FlightShedule key={item._id} item={item} />
             ))}
           </div>
-        ) : (
+        ) : hasSearched ? (
           /* Empty State */
           <div className="bg-white border border-slate-200 rounded-xl shadow-sm py-12 px-5 text-center">
             <div className="bg-blue-50 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5">
@@ -567,7 +570,7 @@ const FlyFrom = () => {
               </span>
             </div>
           </div>
-        )}
+        ) : null}
       </div>
     </div>
   );
