@@ -80,7 +80,7 @@ const Slide = () => {
       </div>
 
       {/* Previous Button */}
-      <button
+      {/* <button
         onClick={prevSlide}
         aria-label="Previous slide"
         className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2
@@ -88,10 +88,10 @@ const Slide = () => {
         text-white p-3 rounded-full transition duration-300"
       >
         <FaChevronLeft />
-      </button>
+      </button> */}
 
       {/* Next Button */}
-      <button
+      {/* <button
         onClick={nextSlide}
         aria-label="Next slide"
         className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2
@@ -99,7 +99,7 @@ const Slide = () => {
         text-white p-3 rounded-full transition duration-300"
       >
         <FaChevronRight />
-      </button>
+      </button> */}
 
       {/* Slider Indicators */}
       <div
