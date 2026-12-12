@@ -25,7 +25,7 @@ const AdminAdd = () => {
 
     setLoading(true);
 
-    fetch("http://localhost:5000/search", {
+    fetch("https://airline-server-deployment.vercel.app/search", {
       method: "POST",
       headers: {
         "content-type": "application/json",

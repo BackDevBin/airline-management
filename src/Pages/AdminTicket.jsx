@@ -25,7 +25,7 @@ const AdminTicket = () => {
       if (result.isConfirmed) {
         setLoadingId(id);
 
-        fetch(`http://localhost:5000/ticket/${id}`, {
+        fetch(`https://airline-server-deployment.vercel.app/ticket/${id}`, {
           method: "DELETE",
         })
           .then((res) => {

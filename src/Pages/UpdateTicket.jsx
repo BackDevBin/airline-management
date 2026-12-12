@@ -28,13 +28,16 @@ const UpdateTicket = () => {
     try {
       setLoading(true);
 
-      const res = await fetch(`http://localhost:5000/ticket/${toy._id}`, {
-        method: "PUT",
-        headers: {
-          "content-type": "application/json",
+      const res = await fetch(
+        `https://airline-server-deployment.vercel.app/ticket/${toy._id}`,
+        {
+          method: "PUT",
+          headers: {
+            "content-type": "application/json",
+          },
+          body: JSON.stringify(toyDetails),
         },
-        body: JSON.stringify(toyDetails),
-      });
+      );
 
       if (!res.ok) {
         throw new Error("Update failed");

@@ -44,7 +44,9 @@ export const router = createBrowserRouter([
           </PrivateRoute>
         ),
         loader: ({ params }) =>
-          fetch(`http://localhost:5000/search/${params.id}`),
+          fetch(
+            `https://airline-server-deployment.vercel.app/search/${params.id}`,
+          ),
       },
     ],
   },
@@ -62,7 +64,8 @@ export const router = createBrowserRouter([
             <Dashboard />
           </PrivateRoute>
         ),
-        loader: () => fetch("http://localhost:5000/ticket"),
+        loader: () =>
+          fetch("https://airline-server-deployment.vercel.app/ticket"),
       },
       {
         path: "admin",
@@ -71,7 +74,8 @@ export const router = createBrowserRouter([
             <AdminDash />
           </PrivateRoute>
         ),
-        loader: () => fetch("http://localhost:5000/search"),
+        loader: () =>
+          fetch("https://airline-server-deployment.vercel.app/search"),
       },
       {
         path: "flight-update/:id",
@@ -81,7 +85,9 @@ export const router = createBrowserRouter([
           </PrivateRoute>
         ),
         loader: ({ params }) =>
-          fetch(`http://localhost:5000/search/${params.id}`),
+          fetch(
+            `https://airline-server-deployment.vercel.app/search/${params.id}`,
+          ),
       },
       {
         path: "ticket",
@@ -90,7 +96,8 @@ export const router = createBrowserRouter([
             <AdminTicket />
           </PrivateRoute>
         ),
-        loader: () => fetch("http://localhost:5000/ticket"),
+        loader: () =>
+          fetch("https://airline-server-deployment.vercel.app/ticket"),
       },
       {
         path: "add",
@@ -108,7 +115,9 @@ export const router = createBrowserRouter([
           </PrivateRoute>
         ),
         loader: ({ params }) =>
-          fetch(`http://localhost:5000/ticket/${params.id}`),
+          fetch(
+            `https://airline-server-deployment.vercel.app/ticket/${params.id}`,
+          ),
       },
       {
         path: "*",

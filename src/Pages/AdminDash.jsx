@@ -9,7 +9,7 @@ const AdminDash = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch("http://localhost:5000/ticket")
+    fetch("https://airline-server-deployment.vercel.app/ticket")
       .then((response) => response.json())
       .then((data) => setTicketInfo(data))
       .catch((error) => console.error(error))
@@ -38,7 +38,7 @@ const AdminDash = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:5000/search/${id}`, {
+        fetch(`https://airline-server-deployment.vercel.app/search/${id}`, {
           method: "DELETE",
         })
           .then((res) => res.json())

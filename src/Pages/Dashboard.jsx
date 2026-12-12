@@ -38,9 +38,12 @@ const Dashboard = () => {
         try {
           setDeletingId(id);
 
-          const res = await fetch(`http://localhost:5000/ticket/${id}`, {
-            method: "DELETE",
-          });
+          const res = await fetch(
+            `https://airline-server-deployment.vercel.app/ticket/${id}`,
+            {
+              method: "DELETE",
+            },
+          );
 
           if (!res.ok) {
             throw new Error("Delete failed");
@@ -84,15 +87,15 @@ const Dashboard = () => {
             <div>
               <Link
                 to="/"
-                className="inline-flex items-center text-blue-700 hover:text-blue-900 font-semibold text-sm uppercase tracking-widest transition"
+                className="inline-flex items-center text-blue-700 hover:text-blue-900 font-semibold text-sm uppercase "
               >
                 <span className="text-xl">
                   <IoChevronBackOutline />
                 </span>
-                User Dashboard
+                Back To Home
               </Link>
 
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-800 mt-2">
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-800">
                 My Bookings
               </h2>
 
@@ -294,7 +297,7 @@ const Dashboard = () => {
                         <p className="text-xs text-slate-500">Ticket Price</p>
 
                         <p className="font-bold text-blue-700 text-lg mt-1">
-                          ৳ {toy.ticket_price}
+                          $ {toy.ticket_price}
                         </p>
                       </div>
                     </div>

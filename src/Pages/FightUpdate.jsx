@@ -12,7 +12,7 @@ const FightUpdate = () => {
 
   // Fetch old flight data
   useEffect(() => {
-    fetch(`http://localhost:5000/search/${id}`)
+    fetch(`https://airline-server-deployment.vercel.app/search/${id}`)
       .then((res) => {
         if (!res.ok) {
           throw new Error("Failed to fetch flight data");
@@ -47,13 +47,16 @@ const FightUpdate = () => {
     setUpdating(true);
 
     try {
-      const response = await fetch(`http://localhost:5000/search/${id}`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
+      const response = await fetch(
+        `https://airline-server-deployment.vercel.app/search/${id}`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(flight),
         },
-        body: JSON.stringify(flight),
-      });
+      );
 
       if (!response.ok) {
         throw new Error("Flight update failed");

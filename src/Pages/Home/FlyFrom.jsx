@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { CgAirplane } from "react-icons/cg";
 import { FaChevronRight, FaExchangeAlt } from "react-icons/fa";
 import FlightShedule from "../FlightShedule";
@@ -22,6 +22,7 @@ const FlyFrom = () => {
 
   const [arrival, setArrival] = useState("");
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const suggestionRef = useRef(null);
 
   const cities = [
     "London",
@@ -30,9 +31,25 @@ const FlyFrom = () => {
     "Paris",
     "Germany",
     "Bangkok",
-    "Bhangkok",
     "USA",
   ];
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        suggestionRef.current &&
+        !suggestionRef.current.contains(event.target)
+      ) {
+        setShowSuggestions(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   const filteredCities = cities.filter((city) =>
     city.toLowerCase().includes(arrival.toLowerCase()),
@@ -58,7 +75,7 @@ const FlyFrom = () => {
     const form = event.target;
     const destination = form.des.value;
 
-    fetch("http://localhost:5000/search")
+    fetch("https://airline-server-deployment.vercel.app/search")
       .then((response) => response.json())
       .then((data) => {
         const searchF = data.filter(
@@ -180,7 +197,10 @@ const FlyFrom = () => {
                         <FaExchangeAlt />
                       </div>
 
-                      <div className="relative w-1/2 border border-slate-200 rounded-r-md p-3 min-h-[64px]">
+                      <div
+                        ref={suggestionRef}
+                        className="relative w-1/2 border border-slate-200 rounded-r-md p-3 min-h-[64px]"
+                      >
                         <input
                           type="text"
                           name="des"

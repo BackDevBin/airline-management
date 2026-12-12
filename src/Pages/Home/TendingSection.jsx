@@ -5,7 +5,7 @@ const TendingSection = () => {
   const [tendingData, setTendingData] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:5000/flight")
+    fetch("https://airline-server-deployment.vercel.app/flight")
       .then((response) => response.json())
       .then((data) => setTendingData(data))
       .catch((error) => console.log(error));

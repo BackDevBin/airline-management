@@ -53,13 +53,16 @@ const UserInterface = () => {
     try {
       setLoading(true);
 
-      const res = await fetch("http://localhost:5000/ticket", {
-        method: "POST",
-        headers: {
-          "content-type": "application/json",
+      const res = await fetch(
+        "https://airline-server-deployment.vercel.app/ticket",
+        {
+          method: "POST",
+          headers: {
+            "content-type": "application/json",
+          },
+          body: JSON.stringify(ticketDetails),
         },
-        body: JSON.stringify(ticketDetails),
-      });
+      );
 
       if (!res.ok) {
         throw new Error("Booking failed");
